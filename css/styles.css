@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BS. CKII. NGUYỄN HOÀNG ANH — DESIGN SYSTEM & MOTION ARCHITECTURE
+   BÁC SĨ BÙI ÁNH — PHÒNG KHÁM NỘI TỔNG HỢP & NỘI TIM MẠCH (MUỐNG BIỂN)
    Theme: Refined Clinical Luxury / Swiss Medical Editorial
    ========================================================================== */
 
@@ -864,7 +864,7 @@ body.page-ready .mask-line:nth-child(2) .mask-line__inner {
   position: relative;
   border-radius: 220px 220px var(--radius-lg) var(--radius-lg);
   overflow: hidden;
-  background: var(--bg-elevated);
+  background: #ffffff;
   border: 6px solid var(--bg-elevated);
   box-shadow: var(--shadow-lg);
   aspect-ratio: 3 / 3.85;
@@ -874,7 +874,7 @@ body.page-ready .mask-line:nth-child(2) .mask-line__inner {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 8%;
   transition: transform 0.9s var(--ease-out-expo);
 }
 
@@ -2083,8 +2083,30 @@ body.page-ready .mask-line:nth-child(2) .mask-line__inner {
 }
 
 .schedule-address span {
+  display: block;
   font-size: 0.85rem;
   color: var(--text-secondary);
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.map-link:hover {
+  opacity: 0.85;
+  transform: translateX(3px);
+}
+
+.slot-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 4px;
 }
 
 /* FAQ Accordion */
@@ -2303,9 +2325,21 @@ body.page-ready .mask-line:nth-child(2) .mask-line__inner {
 
 .footer__desc {
   margin: 18px 0 0;
-  max-width: 44ch;
-  font-size: 0.88rem;
+  max-width: 54ch;
+  font-size: 0.84rem;
+  line-height: 1.72;
   color: var(--text-on-dark-muted);
+}
+
+.footer__desc strong {
+  color: #f2f7f6;
+  font-weight: 600;
+}
+
+.footer__hours {
+  font-size: 0.84rem;
+  color: var(--gold);
+  font-weight: 500;
 }
 
 .footer__col {

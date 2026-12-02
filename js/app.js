@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BS. CKII. NGUYỄN HOÀNG ANH — INTERACTIVE MOTION & UI ENGINE
+ * BÁC SĨ BÙI ÁNH — INTERACTIVE MOTION & UI ENGINE
  * ============================================================================
  */
 
@@ -35,7 +35,7 @@
       if (value) el.setAttribute("href", value);
     });
 
-    document.title = `${data.fullName} — Hồ Sơ Bác Sĩ`;
+    document.title = `${data.fullName} — Phòng Khám Nội Tổng Hợp & Nội Tim Mạch`;
     const yearEl = document.getElementById("current-year");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   }
@@ -65,10 +65,14 @@
       marqueeEl.innerHTML = `<div class="marquee__group">${groupHtml}</div><div class="marquee__group" aria-hidden="true">${groupHtml}</div>`;
     }
 
-    // 2) About paragraphs
+    // 2) About paragraphs & specialty chips
     const bioEl = document.getElementById("about-paragraphs");
     if (bioEl && data.about?.paragraphs) {
       bioEl.innerHTML = data.about.paragraphs.map((p) => `<p>${p}</p>`).join("");
+    }
+    const chipsEl = document.getElementById("about-chips");
+    if (chipsEl && Array.isArray(data.about?.chips)) {
+      chipsEl.innerHTML = data.about.chips.map((c) => `<span class="chip">${c}</span>`).join("");
     }
 
     // 3) Stats strip
@@ -804,20 +808,66 @@
 
     if (successSummary) {
       const dateStr = date ? ` ngày ${date.split("-").reverse().join("/")}` : "";
-      successSummary.textContent = `Cảm ơn ${name}. Lịch dự kiến cho dịch vụ "${service}"${dateStr} (${slot}) đã được ghi nhận. Trợ lý ${data.shortName} sẽ gọi xác nhận trong ít phút.`;
+      successSummary.textContent = `Cảm ơn ${name}. Lịch dự kiến cho "${service}"${dateStr} (${slot}) đã được ghi nhận. Phòng khám ${data.fullName} (ĐT: ${data.contact?.hotlineDisplay || "0908 002 651"}) sẽ liên hệ xác nhận cùng bạn.`;
     }
   }
 
   function initBooking() {
-    // Set default date = tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const isoDate = tomorrow.toISOString().split("T")[0];
+    const WEEKDAY_SLOTS = ["17:00 – 18:00", "18:00 – 19:00", "19:00 – 20:00", "20:00 – 21:00"];
+    const SUNDAY_SLOTS = ["07:00 – 10:30", "10:30 – 14:00", "14:00 – 17:30", "17:30 – 21:00"];
+
+    const formatLocalIso = (d) => {
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      const da = String(d.getDate()).padStart(2, "0");
+      return `${yr}-${mo}-${da}`;
+    };
+
+    const isSundayIso = (isoStr) => {
+      if (!isoStr) return false;
+      const parts = isoStr.split("-").map(Number);
+      if (parts.length !== 3) return false;
+      return new Date(parts[0], parts[1] - 1, parts[2]).getDay() === 0;
+    };
+
+    const syncFormSlots = (form) => {
+      if (!form) return;
+      const dateInput = form.querySelector('input[type="date"]');
+      const group = form.querySelector("[data-slot-group]");
+      const hiddenInput = form.querySelector('input[name="slot"]');
+      const hintEl = form.querySelector("[data-slot-hint]");
+      if (!group) return;
+
+      const sunday = isSundayIso(dateInput?.value);
+      const slots = sunday ? SUNDAY_SLOTS : WEEKDAY_SLOTS;
+      if (hintEl) {
+        hintEl.textContent = sunday
+          ? "(Chủ nhật: Làm việc cả ngày 07:00 – 21:00)"
+          : "(Thứ 2 – Thứ 7: Khám ngoài giờ 17:00 – 21:00)";
+      }
+
+      group.innerHTML = slots
+        .map(
+          (sl, idx) =>
+            `<button type="button" class="slot-chip ${idx === 0 ? "is-selected" : ""}" data-slot="${sl}">${sl}</button>`
+        )
+        .join("");
+
+      if (hiddenInput) hiddenInput.value = slots[0];
+    };
+
+    // Set default date = tomorrow (local time)
+    const today = new Date();
+    const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    const minIso = formatLocalIso(today);
+    const defaultIso = formatLocalIso(tomorrow);
+
     ["inline-date-input", "modal-date-input"].forEach((id) => {
       const input = document.getElementById(id);
       if (input) {
-        input.min = new Date().toISOString().split("T")[0];
-        input.value = isoDate;
+        input.min = minIso;
+        input.value = defaultIso;
+        input.addEventListener("change", () => syncFormSlots(input.closest("form")));
       }
     });
 
@@ -834,16 +884,15 @@
       }
     });
 
-    // Slot chips interaction
+    // Slot chips interaction (delegated so dynamic weekday/Sunday slots work seamlessly)
     document.querySelectorAll("[data-slot-group]").forEach((group) => {
-      const hiddenInput = group.parentElement.querySelector('input[name="slot"]');
-      const chips = Array.from(group.querySelectorAll(".slot-chip"));
-      chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          chips.forEach((c) => c.classList.remove("is-selected"));
-          chip.classList.add("is-selected");
-          if (hiddenInput) hiddenInput.value = chip.dataset.slot || chip.textContent.trim();
-        });
+      group.addEventListener("click", (e) => {
+        const chip = e.target.closest(".slot-chip");
+        if (!chip) return;
+        const hiddenInput = group.parentElement.querySelector('input[name="slot"]');
+        group.querySelectorAll(".slot-chip").forEach((c) => c.classList.remove("is-selected"));
+        chip.classList.add("is-selected");
+        if (hiddenInput) hiddenInput.value = chip.dataset.slot || chip.textContent.trim();
       });
     });
 
@@ -851,6 +900,7 @@
     ["inline-booking-form", "modal-booking-form"].forEach((formId) => {
       const form = document.getElementById(formId);
       if (!form) return;
+      syncFormSlots(form);
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -870,9 +920,9 @@
 
         showBookingSuccess({ name, service, date, slot });
         form.reset();
-        // Reset default date after form.reset()
         const dateField = form.querySelector('input[type="date"]');
-        if (dateField) dateField.value = isoDate;
+        if (dateField) dateField.value = defaultIso;
+        syncFormSlots(form);
       });
     });
   }

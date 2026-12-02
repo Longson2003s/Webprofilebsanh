@@ -1,22 +1,27 @@
-# Website Hồ Sơ Bác Sĩ — BS. CKII. Nguyễn Hoàng Anh
+# Website Hồ Sơ Bác Sĩ Bùi Ánh — Phòng Khám Nội Tổng Hợp & Nội Tim Mạch
 
-Website giới thiệu profile bác sĩ theo phong cách **Refined Clinical Luxury** với hệ thống hiệu ứng chuyển động hiện đại (60fps), tương thích mọi thiết bị (Desktop, Tablet, Mobile) và hoạt động ngay mà không cần cài đặt thư viện.
+Website giới thiệu hồ sơ chuyên môn và thông tin pháp lý chính thức của **Phòng khám Nội tổng hợp (Thuộc Công ty TNHH Muống Biển)** do **Bác sĩ Bùi Ánh** phụ trách chuyên môn kỹ thuật.
 
-## Mở website ngay
-Mở trực tiếp file `index.html` bằng trình duyệt (Chrome, Edge, Safari...).
+## Thông tin chính thức đã cập nhật
+- **Bác sĩ chịu trách nhiệm chuyên môn kỹ thuật**: Bác sĩ Bùi Ánh
+- **Phạm vi chuyên môn**: Chuyên khoa Nội tổng hợp & Nội tim mạch
+  - Chứng chỉ hành nghề số: `001427/BTH-CCHN` (Sở Y tế tỉnh Bình Thuận cấp ngày `07/04/2014`)
+  - Quyết định bổ sung chuyên khoa Nội tim mạch số: `1236/QĐ-SYT` (Sở Y tế tỉnh Lâm Đồng cấp ngày `03/08/2026`)
+- **Cơ sở khám bệnh, chữa bệnh**: Phòng khám Nội tổng hợp (Thuộc Công ty TNHH Muống Biển)
+  - Giấy phép hoạt động số: `10300/HCM-GPHĐ` (Sở Y tế TP. Hồ Chí Minh cấp ngày `29/03/2024`)
+- **Đơn vị chủ quản**: CÔNG TY TNHH MUỐNG BIỂN (`BEACH MORNING GLORY COMPANY LIMITED`)
+  - Mã số doanh nghiệp: `0316251352` (Đăng ký lần đầu `28/04/2020`, thay đổi lần 1 `14/02/2023`)
+- **Địa điểm hành nghề**: `359/10 Quốc lộ 1A, Khu phố 3B, Phường Thạnh Lộc, Quận 12, TP. Hồ Chí Minh`
+- **Thời gian làm việc hằng ngày**:
+  - Thứ 2 – Thứ 7: `17:00 – 21:00`
+  - Chủ nhật: `07:00 – 21:00`
+- **Liên hệ**:
+  - Điện thoại / Zalo: `0908 002 651`
+  - Email: `lienhe@muongbien.vn`
+  - Website: `muongbien.vn`
 
-## Hiệu ứng & Tính năng nổi bật
-- **Preloader & Masked Kinetic Typography**: Hiệu ứng mở màn tối giản kết hợp chữ tiêu đề trồi mượt theo từng dòng.
-- **Khung chân dung 3D Tilt & Floating Glass Cards**: Nghiêng 3D theo vị trí chuột, vòng tròn quang học xoay chậm và các thẻ thành tích nổi Parallax.
-- **Con trỏ tương tác (Custom Cursor) & Nút nam châm (Magnetic Buttons)**: Chuyển động tự nhiên trên máy tính (tự động tắt trên thiết bị cảm ứng).
-- **Bento Grid & Radial Spotlight**: Ánh sáng phản hồi theo vị trí con trỏ trên từng thẻ thông tin, kết hợp bộ đếm số tự động khi cuộn tới.
-- **Chuyên môn tương tác (Interactive Specialties)**: Chuyển đổi mượt mà giữa các lĩnh vực điều trị và tự động chọn sẵn chuyên khoa khi bấm đặt lịch.
-- **Timeline chạy tia sáng theo cuộn trang (Scroll-driven Beam)**: Thanh hành trình phát sáng dần theo vị trí cuộn qua từng cột mốc công tác.
-- **Carousel cảm nhận bệnh nhân**: Tự động chuyển slide kèm thanh tiến độ, hỗ trợ vuốt trên điện thoại và tạm dừng khi rê chuột.
-- **Chế độ Sáng / Tối (Light / Dark Mode)** & **Form / Modal Đặt lịch khám** có hiệu ứng xác nhận SVG.
-
-## Cách tùy chỉnh nhanh thông tin bác sĩ
-1. Mở file `js/profile-data.js` và chỉnh sửa họ tên, học vị, chuyên khoa, quá trình công tác, lịch khám, số điện thoại/Zalo.
-2. Thay ảnh thật của bác sĩ và phòng khám trong thư mục `assets/images/`:
-   - `assets/images/doctor-portrait.jpg`
-   - `assets/images/clinic-interior.jpg`
+## Cách tùy chỉnh nhanh
+1. Mở file `js/profile-data.js` để cập nhật nội dung chuyên môn, lịch khám hoặc thông tin liên hệ.
+2. Tài nguyên hình ảnh đặt tại thư mục `assets/images/`:
+   - `assets/images/doctor-portrait.jpg` (Ảnh chân dung Bác sĩ Bùi Ánh)
+   - `assets/images/clinic-interior.jpg` (Ảnh không gian phòng khám Nội tổng hợp & Tim mạch)

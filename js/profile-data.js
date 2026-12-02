@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DỮ LIỆU HỒ SƠ BÁC SĨ (DỄ DÀNG CHỈNH SỬA)
+ * DỮ LIỆU HỒ SƠ BÁC SĨ BÙI ÁNH & PHÒNG KHÁM NỘI TỔNG HỢP (CÔNG TY TNHH MUỐNG BIỂN)
  * ============================================================================
  * Bạn chỉ cần thay đổi thông tin trong file này, toàn bộ website sẽ tự động
  * cập nhật theo dữ liệu mới mà không cần sửa HTML hay CSS.
@@ -8,88 +8,94 @@
 
 window.DOCTOR_PROFILE = {
   // 1. Thông tin cơ bản
-  brandMark: "BS.A",
-  shortName: "BS. CKII. Hoàng Anh",
-  fullName: "BS. CKII. Nguyễn Hoàng Anh",
-  honorific: "Bác sĩ Chuyên khoa II • Nhãn khoa & Phẫu thuật Khúc xạ",
-  eyebrow: "CHUYÊN KHOA MẮT • PHẪU THUẬT KHÚC XẠ & ĐÁY MẮT",
-  heroHeadlineLine1: "Giữ trọn ánh sáng,",
-  heroHeadlineLine2: "nâng niu từng đôi mắt.",
+  brandMark: "BS.Á",
+  shortName: "BS. Bùi Ánh",
+  fullName: "Bác sĩ Bùi Ánh",
+  honorific: "Chuyên khoa Nội tổng hợp & Nội tim mạch",
+  eyebrow: "PHÒNG KHÁM NỘI TỔNG HỢP • CHUYÊN KHOA NỘI TIM MẠCH",
+  heroHeadlineLine1: "Chăm sóc trái tim khỏe,",
+  heroHeadlineLine2: "vững vàng nền tảng nội khoa.",
   heroSummary:
-    "Hơn 15 năm đồng hành cùng hàng chục nghìn bệnh nhân tìm lại thị lực sắc nét bằng công nghệ nhãn khoa hiện đại, phác đồ cá nhân hóa và sự tận tâm trong từng ca khám.",
-  availabilityText: "Đang nhận lịch khám tuần này",
+    "Trực tiếp thăm khám, tầm soát và điều trị chuyên sâu các bệnh lý Nội tổng hợp & Nội tim mạch với phác đồ chuẩn y khoa, lắng nghe tận tâm và lịch khám linh hoạt ngoài giờ hằng ngày tại Quận 12, TP. Hồ Chí Minh.",
+  availabilityText: "Làm việc hằng ngày: T2–T7 (17:00–21:00) • Chủ nhật (07:00–21:00)",
 
-  // Ảnh đại diện & ảnh phòng khám (thay đường dẫn ảnh thật của bác sĩ tại đây)
+  // Ảnh đại diện & ảnh phòng khám
   portraitImage: "assets/images/doctor-portrait.jpg",
   clinicImage: "assets/images/clinic-interior.jpg",
 
-  // 2. Các con số nổi bật
+  // 2. Các con số nổi bật (Dựa trên hồ sơ hành nghề & hoạt động thực tế)
   stats: [
     {
-      value: 15,
+      value: 12,
       suffix: "+",
-      label: "Năm kinh nghiệm",
-      detail: "Chuyên sâu Nhãn khoa & Khúc xạ"
+      label: "Năm cấp CCHN",
+      detail: "Chứng chỉ hành nghề từ 04/2014"
     },
     {
-      value: 12500,
-      suffix: "+",
-      label: "Ca phẫu thuật",
-      detail: "SMILE, LASIK & Phaco an toàn"
+      value: 2,
+      suffix: " Chuyên khoa",
+      label: "Phạm vi hành nghề",
+      detail: "Nội tổng hợp & Nội tim mạch"
     },
     {
-      value: 99.4,
+      value: 7,
+      suffix: " Ngày/tuần",
+      label: "Mở cửa xuyên suốt",
+      detail: "Tối T2–T7 & nguyên ngày Chủ nhật"
+    },
+    {
+      value: 100,
       suffix: "%",
-      decimals: 1,
-      label: "Bệnh nhân hài lòng",
-      detail: "Đánh giá sau điều trị & tái khám"
-    },
-    {
-      value: 28,
-      suffix: "+",
-      label: "Công trình & Chứng chỉ",
-      detail: "Đào tạo trong nước & quốc tế"
+      label: "Khám trực tiếp 1:1",
+      detail: "Bác sĩ Bùi Ánh trực tiếp tư vấn"
     }
   ],
 
-  // 3. Dải công nghệ & hiệp hội chạy ngang (Marquee)
+  // 3. Dải chuyên môn & pháp lý chạy ngang (Marquee)
   marqueeItems: [
-    "Phẫu thuật SMILE Pro",
-    "Femto-LASIK Thế hệ mới",
-    "Chụp OCT Hoàng điểm 3D",
-    "Bản đồ Giác mạc Pentacam",
-    "Phẫu thuật Phaco Đa tiêu cự",
-    "Chụp hình Đáy mắt Không giãn đồng tử",
-    "Kiểm soát Cận thị Ortho-K",
-    "Hội Nhãn khoa Việt Nam (VOS)",
-    "Thành viên APAO Quốc tế"
+    "Chuyên khoa Nội Tổng hợp",
+    "Chuyên khoa Nội Tim mạch",
+    "Kiểm soát Tăng huyết áp & Mỡ máu",
+    "Tầm soát Bệnh mạch vành & Suy tim",
+    "Quản lý Đái tháo đường & Chuyển hóa",
+    "Đánh giá Nội khoa Tiền phẫu",
+    "GPHĐ Sở Y tế TP.HCM: 10300/HCM-GPHĐ",
+    "CCHN: 001427/BTH-CCHN • QĐ: 1236/QĐ-SYT",
+    "Công ty TNHH Muống Biển"
   ],
 
   // 4. Giới thiệu & Triết lý nghề y
   about: {
-    sectionTag: "VỀ BÁC SĨ",
-    title: "Y học chính xác song hành cùng sự thấu cảm",
+    sectionTag: "VỀ BÁC SĨ & PHÒNG KHÁM",
+    title: "Chẩn đoán toàn diện, điều trị bền vững từ sự thấu hiểu",
     quote:
-      "“Mỗi đôi mắt là một thế giới riêng biệt. Điều quan trọng nhất không chỉ là công nghệ hiện đại nhất, mà là lắng nghe đúng nhu cầu thị giác và chọn phương án an toàn nhất cho từng người bệnh.”",
+      "“Trong điều trị nội khoa và tim mạch, mỗi chỉ số huyết áp, nhịp tim hay đường huyết đều gắn liền với nếp sinh hoạt hằng ngày. Người thầy thuốc không chỉ kê đơn, mà cần giải thích rõ ràng để người bệnh an tâm và chủ động bảo vệ sức khỏe của chính mình.”",
     paragraphs: [
-      "Tốt nghiệp xuất sắc Đại học Y Dược và hoàn thành chương trình Bác sĩ Chuyên khoa II Nhãn khoa, BS. Nguyễn Hoàng Anh đã dành hơn một thập kỷ chuyên sâu trong chẩn đoán hình ảnh nhãn khoa, phẫu thuật khúc xạ (SMILE Pro, Femto-LASIK) và điều trị các bệnh lý đáy mắt phức tạp.",
-      "Với phong cách thăm khám tỉ mỉ, giải thích rõ ràng bằng hình ảnh trực quan (OCT, bản đồ giác mạc, hình chụp đáy mắt), bác sĩ luôn giúp bệnh nhân an tâm và hiểu rõ tình trạng mắt trước mọi quyết định điều trị."
+      "Bác sĩ Bùi Ánh (sinh năm 1970) là Người chịu trách nhiệm chuyên môn kỹ thuật tại Phòng khám Nội tổng hợp thuộc Công ty TNHH Muống Biển (Giấy phép hoạt động số 10300/HCM-GPHĐ do Sở Y tế TP. Hồ Chí Minh cấp ngày 29/03/2024). Bác sĩ được cấp Chứng chỉ hành nghề chuyên khoa Nội tổng hợp số 001427/BTH-CCHN (năm 2014) và Quyết định bổ sung phạm vi hành nghề chuyên khoa Nội tim mạch số 1236/QĐ-SYT.",
+      "Song song với công tác chuyên môn tại Hệ thống Bệnh viện Mắt Sài Gòn — thăm khám, sàng lọc và kiểm soát ổn định các bệnh lý nền nội khoa, tim mạch, huyết áp, đái tháo đường cho người bệnh — Bác sĩ Bùi Ánh trực tiếp phụ trách khám chữa bệnh ngoài giờ (17:00 – 21:00 từ Thứ 2 đến Thứ 7) và xuyên suốt cả ngày Chủ nhật (07:00 – 21:00) tại Quận 12, tạo điều kiện thuận lợi tối đa cho người bệnh và gia đình."
+    ],
+    chips: [
+      "Chuyên khoa Nội Tim mạch",
+      "Chuyên khoa Nội Tổng hợp",
+      "Kiểm soát Tăng huyết áp",
+      "Quản lý Đái tháo đường",
+      "Khám Nội khoa Tiền phẫu"
     ],
     principles: [
       {
         icon: "precision",
-        title: "Chẩn đoán chuẩn xác",
-        desc: "Ứng dụng hệ thống chụp OCT hoàng điểm, bản đồ giác mạc và chụp hình đáy mắt độ phân giải cao."
+        title: "Thăm khám lâm sàng chuẩn xác",
+        desc: "Khai thác kỹ tiền sử, triệu chứng và các yếu tố nguy cơ tim mạch – chuyển hóa để chẩn đoán sát thực tế."
       },
       {
         icon: "personal",
-        title: "Phác đồ cá nhân hóa",
-        desc: "Thiết kế lộ trình điều trị riêng theo cấu trúc giác mạc, nghề nghiệp và nhu cầu thị lực của từng người."
+        title: "Phác đồ điều trị cá thể hóa",
+        desc: "Kê đơn hợp lý, an toàn theo độ tuổi và bệnh lý đi kèm, hạn chế tối đa lạm dụng thuốc hay tương tác thuốc."
       },
       {
         icon: "care",
-        title: "Đồng hành sau điều trị",
-        desc: "Theo dõi sát sao lịch tái khám và hỗ trợ trực tiếp trong suốt quá trình phục hồi thị lực."
+        title: "Đồng hành kiểm soát dài hạn",
+        desc: "Tư vấn cặn kẽ chế độ dinh dưỡng, sinh hoạt và theo dõi sát chỉ số huyết áp, tim mạch qua từng kỳ tái khám."
       }
     ]
   },
@@ -97,189 +103,213 @@ window.DOCTOR_PROFILE = {
   // 5. Chuyên môn & Dịch vụ điều trị
   specialties: [
     {
-      id: "refractive",
+      id: "cardiology",
       number: "01",
-      tag: "Mũi nhọn",
-      title: "Phẫu thuật Khúc xạ LASIK & SMILE Pro",
-      shortDesc:
-        "Xóa cận – viễn – loạn thị không đau, hồi phục nhanh với công nghệ laser thế hệ mới, bảo tồn tối đa cấu trúc giác mạc.",
-      duration: "10 – 15 phút",
-      recovery: "24 giờ sinh hoạt lại",
-      highlights: [
-        "Khám chuyên sâu 12 bước & lập bản đồ giác mạc toàn diện",
-        "Công nghệ SMILE Pro đường mổ siêu nhỏ chỉ 2mm, giảm khô mắt",
-        "Femto-LASIK và Phakic ICL cho giác mạc mỏng hoặc độ cận cao",
-        "Theo dõi hậu phẫu định kỳ 1 ngày – 1 tuần – 1 tháng – 6 tháng"
-      ]
-    },
-    {
-      id: "retina",
-      number: "02",
       tag: "Chuyên sâu",
-      title: "Chẩn đoán & Điều trị Bệnh lý Đáy mắt",
+      title: "Khám & Điều trị Chuyên khoa Nội Tim mạch",
       shortDesc:
-        "Phát hiện sớm và kiểm soát hiệu quả bệnh võng mạc tiểu đường, thoái hóa hoàng điểm, tắc mạch võng mạc bằng hệ thống OCT tiên tiến.",
+        "Tầm soát, chẩn đoán và kiểm soát ổn định tăng huyết áp, thiếu máu cơ tim, rối loạn nhịp tim, suy tim mạn và rối loạn lipid máu.",
       duration: "20 – 30 phút",
-      recovery: "Khám & tư vấn trong ngày",
+      recovery: "Theo dõi định kỳ theo phác đồ",
       highlights: [
-        "Chụp cắt lớp võng mạc CIRRUS HD-OCT đánh giá chi tiết hoàng điểm",
-        "Chụp hình đáy mắt kỹ thuật số không cần tiêm thuốc cản quang",
-        "Tầm soát biến chứng mắt cho bệnh nhân đái tháo đường & tăng huyết áp",
-        "Lập hồ sơ theo dõi tiến triển hình ảnh qua từng chu kỳ"
+        "Thăm khám tim mạch chuyên sâu, đánh giá phân tầng nguy cơ tim mạch – đột quỵ",
+        "Điều chỉnh phác đồ tăng huyết áp dao động, tăng huyết áp ở người cao tuổi",
+        "Theo dõi và điều trị nội khoa bệnh mạch vành mạn, suy tim, rối loạn nhịp tim",
+        "Kiểm soát rối loạn mỡ máu và tư vấn dự phòng biến cố tim mạch lâu dài"
       ]
     },
     {
-      id: "phaco",
+      id: "chronic-metabolic",
+      number: "02",
+      tag: "Mũi nhọn",
+      title: "Quản lý Bệnh Nội khoa Mạn tính & Chuyển hóa",
+      shortDesc:
+        "Theo dõi bài bản đái tháo đường, rối loạn tuyến giáp, tăng acid uric (Gout), gan nhiễm mỡ và người bệnh mắc đồng thời nhiều bệnh nền.",
+      duration: "20 – 30 phút",
+      recovery: "Tái khám mỗi 2 – 4 tuần",
+      highlights: [
+        "Kiểm soát đường huyết an toàn, ngăn ngừa biến chứng lên tim, thận, mạch máu và mắt",
+        "Rà soát và tối ưu hóa toa thuốc cho người lớn tuổi có đa bệnh lý nội khoa",
+        "Điều trị hội chứng chuyển hóa, bệnh Gout cấp và mạn tính, rối loạn chức năng gan",
+        "Hướng dẫn cách tự theo dõi huyết áp, đường huyết tại nhà và chế độ ăn khoa học"
+      ]
+    },
+    {
+      id: "general-internal",
       number: "03",
-      tag: "An toàn cao",
-      title: "Phẫu thuật Phaco Đục thủy tinh thể",
+      tag: "Toàn diện",
+      title: "Khám & Chữa bệnh Nội Tổng hợp",
       shortDesc:
-        "Khôi phục thị lực sáng rõ cho người lớn tuổi bằng kỹ thuật Phaco đường mổ nhỏ không khâu, đa dạng thủy tinh thể đơn & đa tiêu cự.",
-      duration: "10 – 15 phút",
-      recovery: "Về trong ngày",
+        "Chẩn đoán và điều trị hiệu quả các bệnh lý tiêu hóa, hô hấp, cơ xương khớp nội khoa, đau đầu, rối loạn tiền đình và suy nhược cơ thể.",
+      duration: "15 – 25 phút",
+      recovery: "Đáp ứng tốt sau 3 – 7 ngày",
       highlights: [
-        "Tính công suất thủy tinh thể nhân tạo chuẩn xác bằng sinh trắc quang học",
-        "Tư vấn lựa chọn IOL đơn tiêu, đa tiêu hoặc chống loạn thị phù hợp",
-        "Hạn chế tối đa xâm lấn, không đau, thị lực cải thiện rõ rệt sau 24h",
-        "Quy trình vô khuẩn đạt chuẩn phòng mổ nhãn khoa quốc tế"
+        "Điều trị viêm loét dạ dày – tá tràng, trào ngược dạ dày thực quản (GERD), rối loạn tiêu hóa",
+        "Khám các bệnh lý hô hấp người lớn: viêm họng – phế quản, ho kéo dài, hen phế quản, COPD",
+        "Chăm sóc triệu chứng chóng mặt, rối loạn tiền đình, đau mỏi vai gáy, mất ngủ kéo dài",
+        "Thăm khám ngoài giờ (17:00 – 21:00) và cả ngày Chủ nhật không cần nghỉ làm"
       ]
     },
     {
-      id: "comprehensive",
+      id: "preop-screening",
       number: "04",
-      tag: "Toàn diện",
-      title: "Kiểm soát Cận thị & Khám Mắt Chuyên sâu",
+      tag: "An toàn cao",
+      title: "Khám Nội khoa Tiền phẫu & Tầm soát Định kỳ",
       shortDesc:
-        "Chăm sóc sức khỏe mắt định kỳ cho trẻ em, dân văn phòng và người lớn tuổi; điều trị khô mắt, glôcôm và tật khúc xạ học đường.",
-      duration: "25 – 35 phút",
-      recovery: "Không cần nghỉ dưỡng",
+        "Đánh giá toàn diện sức khỏe nội khoa – tim mạch trước phẫu thuật (đặc biệt phẫu thuật mắt ở người lớn tuổi) và khám tổng quát định kỳ.",
+      duration: "20 – 30 phút",
+      recovery: "Tư vấn kết quả ngay trong buổi khám",
       highlights: [
-        "Kiểm soát tiến triển cận thị ở trẻ em bằng Ortho-K & tròng kiểm soát",
-        "Tầm soát Glôcôm (thiên đầu thống) đo nhãn áp & thị trường tự động",
-        "Điều trị hội chứng khô mắt văn phòng và mỏi điều tiết chuyên biệt",
-        "Tư vấn chế độ dinh dưỡng và vệ sinh thị giác khoa học"
+        "Kinh nghiệm thực tế đánh giá nội khoa – tim mạch tiền phẫu cho bệnh nhân cao tuổi",
+        "Ổn định huyết áp, nhịp tim và đường huyết về ngưỡng an toàn trước thủ thuật/phẫu thuật",
+        "Tư vấn quản lý thuốc tim mạch, thuốc kháng kết tập tiểu cầu chu phẫu chuẩn xác",
+        "Khám tầm soát sức khỏe nội khoa tổng quát định kỳ cho cá nhân và gia đình"
       ]
     }
   ],
 
-  // 6. Quá trình đào tạo & Công tác (Timeline)
+  // 6. Quá trình công tác & Cột mốc pháp lý (Timeline)
   timeline: [
     {
-      period: "2021 – Hiện tại",
-      role: "Bác sĩ Chuyên khoa II • Trưởng đơn vị Phẫu thuật Khúc xạ & Chẩn đoán hình ảnh",
-      organization: "Bệnh viện Chuyên khoa Mắt Công nghệ cao",
+      period: "08/2026 – Hiện tại",
+      role: "Bổ sung Phạm vi Hành nghề Chuyên khoa Nội Tim mạch",
+      organization: "Theo Quyết định số 1236/QĐ-SYT • Sở Y tế tỉnh Lâm Đồng",
       description:
-        "Trực tiếp thăm khám, chỉ định và thực hiện hàng nghìn ca phẫu thuật SMILE Pro, Femto-LASIK, Phaco; phụ trách hội chẩn các ca bệnh lý võng mạc – hoàng điểm phức tạp."
+        "Được Sở Y tế phê duyệt điều chỉnh bổ sung phạm vi hành nghề chuyên khoa Nội tim mạch ngày 03/08/2026, kết hợp chuyên sâu giữa Nội tổng hợp và Nội tim mạch trong quản lý bệnh lý mạn tính."
     },
     {
-      period: "2018 – 2020",
-      role: "Tốt nghiệp Bác sĩ Chuyên khoa II Nhãn khoa",
-      organization: "Đại học Y Dược TP. Hồ Chí Minh",
+      period: "03/2024 – Hiện tại",
+      role: "Người chịu trách nhiệm Chuyên môn Kỹ thuật",
+      organization: "Phòng khám Nội tổng hợp – Công ty TNHH Muống Biển (Quận 12, TP.HCM)",
       description:
-        "Hoàn thành luận văn chuyên sâu về ứng dụng chụp cắt lớp võng mạc OCT và bản đồ giác mạc trong tối ưu hóa kết quả phẫu thuật khúc xạ."
+        "Trực tiếp phụ trách chuyên môn và thăm khám hằng ngày tại Phòng khám Nội tổng hợp theo Giấy phép hoạt động số 10300/HCM-GPHĐ do Giám đốc Sở Y tế TP. Hồ Chí Minh cấp ngày 29/03/2024."
     },
     {
-      period: "2016 – 2017",
-      role: "Tu nghiệp Phẫu thuật Khúc xạ & Đáy mắt Quốc tế",
-      organization: "Trung tâm Nhãn khoa Quốc tế Singapore (SNEC)",
+      period: "04/2020 – Hiện tại",
+      role: "Giám đốc Công ty TNHH Muống Biển • Bác sĩ Nội khoa",
+      organization: "Công ty TNHH Muống Biển & Hệ thống Bệnh viện Mắt Sài Gòn",
       description:
-        "Đào tạo thực hành nâng cao về kỹ thuật laser không vạt SMILE, xử lý biến chứng giác mạc và chẩn đoán hình ảnh võng mạc chuyên sâu."
+        "Thành lập và điều hành Công ty TNHH Muống Biển (MSDN: 0316251352, đăng ký lần đầu 28/04/2020, thay đổi lần 1 ngày 14/02/2023); đồng thời công tác chuyên môn nội khoa, kiểm soát bệnh lý nền an toàn cho người bệnh tại Bệnh viện Mắt Sài Gòn."
     },
     {
-      period: "2011 – 2016",
-      role: "Bác sĩ Điều trị & Bác sĩ Nội trú Nhãn khoa",
-      organization: "Bệnh viện Mắt Trung tâm",
+      period: "04/2014",
+      role: "Cấp Chứng chỉ Hành nghề Khám bệnh, Chữa bệnh Nội tổng hợp",
+      organization: "Sở Y tế tỉnh Bình Thuận (Số: 001427/BTH-CCHN)",
       description:
-        "Xây dựng nền tảng lâm sàng vững chắc qua hơn 30.000 lượt khám mắt, trực cấp cứu nhãn khoa và tham gia nhiều đề tài nghiên cứu cấp cơ sở."
+        "Được cấp Chứng chỉ hành nghề khám bệnh, chữa bệnh chuyên khoa Nội tổng hợp ngày 07/04/2014, gắn bó bền bỉ với sự nghiệp chăm sóc sức khỏe nội khoa cho người dân."
     }
   ],
 
-  // 7. Bằng cấp, Chứng chỉ & Ghi nhận
+  // 7. Hồ sơ Pháp lý, Chứng chỉ & Giấy phép hoạt động
   credentials: [
     {
+      year: "2026",
+      title: "Quyết định Bổ sung Chuyên khoa Nội Tim mạch — Số: 1236/QĐ-SYT",
+      issuer: "Sở Y tế tỉnh Lâm Đồng • Cấp ngày 03/08/2026"
+    },
+    {
       year: "2024",
-      title: "Chứng nhận Phẫu thuật viên SMILE Pro Xuất sắc",
-      issuer: "Carl Zeiss Meditec Asia-Pacific"
+      title: "Giấy phép Hoạt động Khám bệnh, Chữa bệnh — Số: 10300/HCM-GPHĐ",
+      issuer: "Sở Y tế TP. Hồ Chí Minh • Cấp ngày 29/03/2024"
     },
     {
-      year: "2022",
-      title: "Báo cáo viên Khoa học Hội nghị Nhãn khoa Toàn quốc",
-      issuer: "Hội Nhãn khoa Việt Nam (VOS)"
+      year: "2023",
+      title: "Giấy chứng nhận Đăng ký Doanh nghiệp — MSDN: 0316251352",
+      issuer: "Sở KH&ĐT TP.HCM • Công ty TNHH Muống Biển (Đăng ký lần đầu 28/04/2020)"
     },
     {
-      year: "2020",
-      title: "Bằng Bác sĩ Chuyên khoa Cấp II – Chuyên ngành Mắt",
-      issuer: "Đại học Y Dược TP. HCM"
-    },
-    {
-      year: "2017",
-      title: "Chứng chỉ Fellowship Phẫu thuật Khúc xạ & Giác mạc",
-      issuer: "Singapore National Eye Centre"
+      year: "2014",
+      title: "Chứng chỉ Hành nghề Chuyên khoa Nội tổng hợp — Số: 001427/BTH-CCHN",
+      issuer: "Sở Y tế tỉnh Bình Thuận • Cấp ngày 07/04/2014"
     }
   ],
 
   // 8. Cảm nhận bệnh nhân
   testimonials: [
     {
-      name: "Chị Huỳnh Ngọc Thảo",
-      meta: "24 tuổi • Phẫu thuật SMILE Pro",
+      name: "Cô Nguyễn Thị Hòa",
+      meta: "64 tuổi • Điều trị Tăng huyết áp & Nội tim mạch",
       rating: 5,
       quote:
-        "Mình cận hơn 5 độ suốt 10 năm nên rất lo trước khi mổ. Bác sĩ Anh giải thích cực kỳ kỹ từng chỉ số trên bản đồ giác mạc và kết quả chụp OCT. Quá trình mổ êm ru chỉ khoảng 10 phút, sáng hôm sau mở mắt nhìn rõ mọi thứ mà không cần kính, thực sự rất xúc động!"
+        "Cô bị huyết áp cao thất thường và hay hồi hộp tức ngực nhiều năm. Từ ngày qua phòng khám ở Thạnh Lộc được bác sĩ Bùi Ánh đo khám kỹ, điều chỉnh lại toa thuốc và dặn dò giờ giấc uống thuốc chi tiết, huyết áp cô nay rất êm, ngủ ngon giấc hơn hẳn."
     },
     {
-      name: "Chú Võ Minh Thành",
-      meta: "62 tuổi • Phẫu thuật Phaco 2 mắt",
+      name: "Chú Trần Văn Đạt",
+      meta: "68 tuổi • Kiểm soát Tiểu đường & Khám nội tiền phẫu",
       rating: 5,
       quote:
-        "Mắt chú bị đục thủy tinh thể nhìn mờ như có màn sương. Được bác sĩ Anh khám nhẹ nhàng, tư vấn kỹ loại thủy tinh thể phù hợp. Mổ xong về trong ngày, giờ chú đọc báo, lái xe buổi tối rõ ràng trở lại. Rất cảm ơn sự tận tâm của bác sĩ."
+        "Trước khi đi mổ đục thủy tinh thể, đường huyết và huyết áp của chú còn cao nên rất lo. Bác sĩ Ánh vừa nắm rất rõ tiêu chuẩn an toàn trước mổ mắt vừa điều trị nội khoa mát tay, sau 2 tuần chỉ số ổn định đẹp để chú yên tâm phẫu thuật."
     },
     {
-      name: "Anh Lý Công Quân",
-      meta: "31 tuổi • Tầm soát Đáy mắt & Khô mắt",
+      name: "Anh Lê Hoàng Nam",
+      meta: "36 tuổi • Khám Nội tổng hợp ngoài giờ",
       rating: 5,
       quote:
-        "Mình làm IT nhìn màn hình 12 tiếng mỗi ngày, mắt hay nhức và nhìn nhòe. Bác sĩ cho chụp đáy mắt và kiểm tra phim nước mắt rất bài bản, không vẽ thêm dịch vụ thừa. Làm theo phác đồ và hướng dẫn của bác sĩ 2 tuần là mắt dễ chịu hẳn."
+        "Phòng khám mở cửa buổi tối tới 21h và làm cả ngày Chủ nhật nên dân đi làm giờ hành chính như mình cực kỳ tiện. Bác sĩ Bùi Ánh khám điềm đạm, hỏi bệnh kỹ, giải thích rõ nguyên nhân trào ngược dạ dày và rối loạn tiền đình chứ không kê thuốc tràn lan."
     }
   ],
 
   // 9. Câu hỏi thường gặp (FAQ)
   faqs: [
     {
-      question: "Trước khi đi khám mổ cận (LASIK / SMILE Pro) tôi cần lưu ý gì?",
+      question: "Thời gian làm việc hằng ngày của Phòng khám Bác sĩ Bùi Ánh như thế nào?",
       answer:
-        "Bạn nên ngưng đeo kính áp tròng mềm ít nhất 3–7 ngày (hoặc 2–4 tuần với kính Ortho-K) để giác mạc trở về hình dạng tự nhiên, giúp kết quả đo bản đồ giác mạc chính xác nhất. Khi đi khám nên có người đi cùng hoặc mang kính mát vì có thể cần nhỏ giãn đồng tử kiểm tra đáy mắt."
+        "Theo Giấy phép hoạt động số 10300/HCM-GPHĐ, phòng khám mở cửa tất cả các ngày trong tuần: Thứ 2 đến Thứ 7 làm việc ngoài giờ từ 17:00 đến 21:00; riêng Chủ nhật làm việc nguyên ngày từ 07:00 đến 21:00 tại 359/10 Quốc lộ 1A, Khu phố 3B, Phường Thạnh Lộc, Quận 12, TP.HCM."
     },
     {
-      question: "Thời gian khám chuyên sâu và tư vấn với bác sĩ mất bao lâu?",
+      question: "Khi đi khám Nội tim mạch hoặc bệnh mạn tính tôi cần chuẩn bị gì?",
       answer:
-        "Một buổi khám mắt tổng quát kéo dài khoảng 25–35 phút. Với gói khám chuyên sâu tiền phẫu thuật khúc xạ (đo khúc xạ, bản đồ giác mạc, chụp OCT hoàng điểm, chụp hình đáy mắt và bác sĩ trực tiếp tư vấn), tổng thời gian khoảng 60–90 phút."
+        "Bạn nên mang theo sổ khám bệnh cũ, các kết quả xét nghiệm máu, điện tâm đồ, siêu âm tim gần nhất (nếu có) và đặc biệt là toa thuốc hoặc vỉ thuốc đang uống hằng ngày để Bác sĩ Bùi Ánh đánh giá chính xác đáp ứng điều trị và tránh tương tác thuốc."
     },
     {
-      question: "Tôi có thể đặt lịch khám trước theo khung giờ mong muốn không?",
+      question: "Người lớn tuổi có bệnh tim mạch, huyết áp cao cần khám ổn định trước mổ mắt có khám tại đây được không?",
       answer:
-        "Có. Đặt lịch trực tuyến giúp bạn được ưu tiên tiếp nhận đúng khung giờ đã chọn, hạn chế thời gian chờ đợi và hồ sơ được chuẩn bị sẵn trước khi vào phòng khám cùng BS. Hoàng Anh."
+        "Rất phù hợp. Với chuyên môn Nội tổng hợp – Nội tim mạch cùng kinh nghiệm công tác nội khoa tại Bệnh viện Mắt Sài Gòn, Bác sĩ Bùi Ánh trực tiếp thăm khám, đánh giá nguy cơ và kiểm soát huyết áp, đường huyết đạt ngưỡng an toàn trước các ca phẫu thuật."
     },
     {
-      question: "Bệnh nhân tiểu đường có cần chụp hình đáy mắt định kỳ không?",
+      question: "Tôi có thể đặt lịch hẹn trước để chủ động thời gian không?",
       answer:
-        "Rất cần thiết. Biến chứng võng mạc đái tháo đường thường diễn tiến âm thầm ở giai đoạn đầu không gây đau nhức. Bác sĩ khuyến nghị người bệnh tiểu đường nên khám và chụp hình đáy mắt / OCT tối thiểu 6–12 tháng một lần để bảo vệ thị lực lâu dài."
+        "Có. Bạn có thể đăng ký trực tiếp qua biểu mẫu trên website hoặc liên hệ số điện thoại / Zalo 0908 002 651 để đặt khung giờ khám thuận tiện, giúp tiết kiệm thời gian chờ đợi khi đến phòng khám."
     }
   ],
 
-  // 10. Lịch khám & Thông tin liên hệ
+  // 10. Lịch khám & Thông tin liên hệ pháp lý
   schedule: [
-    { day: "Thứ 2 – Thứ 6", hours: "07:30 – 11:30  |  13:30 – 17:00", location: "Phòng khám Chuyên khoa Mắt – Khu Công nghệ cao", status: "Khám & Phẫu thuật" },
-    { day: "Thứ 7", hours: "07:30 – 12:00  |  13:30 – 16:30", location: "Phòng khám Chuyên khoa Mắt – Khu Công nghệ cao", status: "Khám chuyên sâu" },
-    { day: "Chủ Nhật", hours: "08:00 – 11:30 (Theo lịch hẹn)", location: "Phòng khám ngoài giờ", status: "Đặt hẹn trước" }
+    {
+      day: "Thứ 2 – Thứ 7",
+      hours: "17:00 – 21:00",
+      location: "359/10 Quốc lộ 1A, KP 3B, P. Thạnh Lộc, Quận 12",
+      status: "Khám ngoài giờ"
+    },
+    {
+      day: "Chủ Nhật",
+      hours: "07:00 – 21:00",
+      location: "359/10 Quốc lộ 1A, KP 3B, P. Thạnh Lộc, Quận 12",
+      status: "Làm việc cả ngày"
+    },
+    {
+      day: "Tư vấn & Đặt hẹn",
+      hours: "Hotline / Zalo: 0908 002 651",
+      location: "Hỗ trợ xác nhận khung giờ khám hằng ngày",
+      status: "Trực tuyến"
+    }
   ],
 
   contact: {
-    hotlineDisplay: "0908 123 456",
-    hotlineHref: "tel:+84908123456",
-    zaloUrl: "https://zalo.me/0908123456",
-    email: "lienhe@bshoanganh.vn",
-    address: "Số 128 Nguyễn Đình Chiểu, Quận 3, TP. Hồ Chí Minh",
-    clinicName: "Trung tâm Nhãn khoa & Phẫu thuật Khúc xạ"
+    hotlineDisplay: "0908 002 651",
+    hotlineHref: "tel:+84908002651",
+    zaloUrl: "https://zalo.me/0908002651",
+    email: "lienhe@muongbien.vn",
+    emailHref: "mailto:lienhe@muongbien.vn",
+    website: "https://muongbien.vn",
+    websiteDisplay: "muongbien.vn",
+    address: "359/10 Quốc lộ 1A, Khu phố 3B, Phường Thạnh Lộc, Quận 12, TP. Hồ Chí Minh",
+    clinicName: "Phòng khám Nội tổng hợp (Thuộc Công ty TNHH Muống Biển)",
+    companyName: "CÔNG TY TNHH MUỐNG BIỂN",
+    companyEnName: "BEACH MORNING GLORY COMPANY LIMITED",
+    taxId: "0316251352",
+    licenseNumber: "10300/HCM-GPHĐ",
+    cchnNumber: "001427/BTH-CCHN",
+    scopeDecision: "1236/QĐ-SYT"
   }
 };
