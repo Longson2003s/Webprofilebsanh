@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BÁC SĨ BÙI ÁNH — INTERACTIVE MOTION & UI ENGINE
+ * BÁC SĨ BÙI ÁNH — CLINICAL UX & ACCESSIBLE INTERACTION ENGINE
  * ============================================================================
  */
 
@@ -11,13 +11,21 @@
   if (!data) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
 
   /* --------------------------------------------------------------------------
    * 1. HELPERS & DATA HYDRATION
    * -------------------------------------------------------------------------- */
   const getByPath = (obj, path) =>
     path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function hydrateBindings() {
     document.querySelectorAll("[data-bind]").forEach((el) => {
@@ -37,77 +45,65 @@
 
     document.title = `${data.fullName} — Phòng Khám Nội Tổng Hợp & Nội Tim Mạch`;
     const yearEl = document.getElementById("current-year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
   function getPrincipleIcon(type) {
     const icons = {
       precision:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path></svg>',
       personal:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
       care:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>'
     };
     return icons[type] || icons.precision;
   }
 
   function renderDynamicSections() {
-    // 1) Marquee (nhân đôi nhóm để chạy vô tận không bị giật)
-    const marqueeEl = document.getElementById("marquee-track");
-    if (marqueeEl && Array.isArray(data.marqueeItems)) {
-      const groupHtml = data.marqueeItems
-        .map(
-          (item) =>
-            `<span class="marquee__item"><span class="marquee__sep" aria-hidden="true"></span>${item}</span>`
-        )
-        .join("");
-      marqueeEl.innerHTML = `<div class="marquee__group">${groupHtml}</div><div class="marquee__group" aria-hidden="true">${groupHtml}</div>`;
-    }
-
-    // 2) About paragraphs & specialty chips
+    // 1) About paragraphs & specialty chips
     const bioEl = document.getElementById("about-paragraphs");
-    if (bioEl && data.about?.paragraphs) {
-      bioEl.innerHTML = data.about.paragraphs.map((p) => `<p>${p}</p>`).join("");
+    if (bioEl && Array.isArray(data.about?.paragraphs)) {
+      bioEl.innerHTML = data.about.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
     }
     const chipsEl = document.getElementById("about-chips");
     if (chipsEl && Array.isArray(data.about?.chips)) {
-      chipsEl.innerHTML = data.about.chips.map((c) => `<span class="chip">${c}</span>`).join("");
+      chipsEl.innerHTML = data.about.chips.map((c) => `<span class="chip">${escapeHtml(c)}</span>`).join("");
     }
 
-    // 3) Stats strip
+    // 2) Stats strip
     const statsEl = document.getElementById("stats-grid");
     if (statsEl && Array.isArray(data.stats)) {
       statsEl.innerHTML = data.stats
         .map(
           (st, idx) => `
-          <div class="stat-card spotlight-card reveal-up" data-delay="${idx * 80}">
-            <div class="stat-card__value" data-count-to="${st.value}" data-suffix="${st.suffix || ""}" data-decimals="${st.decimals || 0}">0${st.suffix || ""}</div>
-            <div class="stat-card__label">${st.label}</div>
-            <div class="stat-card__detail">${st.detail}</div>
+          <div class="stat-card reveal-up" data-delay="${idx * 60}">
+            <div class="stat-card__value" data-count-to="${st.value}" data-suffix="${escapeHtml(st.suffix || "")}" data-decimals="${st.decimals || 0}">${st.value}${escapeHtml(st.suffix || "")}</div>
+            <div class="stat-card__label">${escapeHtml(st.label)}</div>
+            <div class="stat-card__detail">${escapeHtml(st.detail)}</div>
           </div>`
         )
         .join("");
     }
 
-    // 4) Principles
+    // 3) Principles
     const principlesEl = document.getElementById("principles-grid");
-    if (principlesEl && data.about?.principles) {
+    if (principlesEl && Array.isArray(data.about?.principles)) {
       principlesEl.innerHTML = data.about.principles
         .map(
           (item, idx) => `
-          <article class="principle-card spotlight-card reveal-up" data-delay="${idx * 90}">
+          <article class="principle-card reveal-up" data-delay="${idx * 60}">
             <div class="principle-card__icon">${getPrincipleIcon(item.icon)}</div>
             <div>
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
+              <h4>${escapeHtml(item.title)}</h4>
+              <p>${escapeHtml(item.desc)}</p>
             </div>
           </article>`
         )
         .join("");
     }
 
-    // 5) Specialties tabs + dropdown options
+    // 4) Specialties tabs + dropdown options
     const specialtyListEl = document.getElementById("specialty-list");
     const inlineSelect = document.getElementById("inline-service-select");
     const modalSelect = document.getElementById("modal-service-select");
@@ -117,11 +113,21 @@
         specialtyListEl.innerHTML = data.specialties
           .map(
             (sp, idx) => `
-            <button type="button" class="specialty-tab spotlight-card reveal-up ${idx === 0 ? "is-active" : ""}" data-specialty-idx="${idx}" data-delay="${idx * 70}" role="tab" aria-selected="${idx === 0}">
-              <span class="specialty-tab__num">${sp.number}</span>
+            <button
+              type="button"
+              id="specialty-tab-${idx}"
+              class="specialty-tab reveal-up ${idx === 0 ? "is-active" : ""}"
+              data-specialty-idx="${idx}"
+              data-delay="${idx * 50}"
+              role="tab"
+              aria-selected="${idx === 0}"
+              aria-controls="specialty-detail"
+              tabindex="${idx === 0 ? "0" : "-1"}"
+            >
+              <span class="specialty-tab__num">${escapeHtml(sp.number)}</span>
               <span class="specialty-tab__body">
-                <h3>${sp.title}</h3>
-                <p>${sp.shortDesc}</p>
+                <h3>${escapeHtml(sp.title)}</h3>
+                <p>${escapeHtml(sp.shortDesc)}</p>
               </span>
             </button>`
           )
@@ -129,10 +135,25 @@
       }
 
       const optionsHtml = data.specialties
-        .map((sp) => `<option value="${sp.title}">${sp.title}</option>`)
+        .map((sp) => `<option value="${escapeHtml(sp.title)}">${escapeHtml(sp.title)}</option>`)
         .join("");
       if (inlineSelect) inlineSelect.innerHTML = optionsHtml;
       if (modalSelect) modalSelect.innerHTML = optionsHtml;
+    }
+
+    // 5) Care Journey 4 Steps
+    const careStepsEl = document.getElementById("care-steps-grid");
+    if (careStepsEl && Array.isArray(data.careJourney)) {
+      careStepsEl.innerHTML = data.careJourney
+        .map(
+          (step, idx) => `
+          <li class="care-step reveal-up" data-delay="${idx * 60}">
+            <span class="care-step__num">Bước ${escapeHtml(step.step)}</span>
+            <h3>${escapeHtml(step.title)}</h3>
+            <p>${escapeHtml(step.desc)}</p>
+          </li>`
+        )
+        .join("");
     }
 
     // 6) Timeline
@@ -141,11 +162,11 @@
       timelineEl.innerHTML = data.timeline
         .map(
           (item, idx) => `
-          <article class="timeline-item spotlight-card reveal-up" data-delay="${idx * 80}">
-            <span class="timeline-item__period">${item.period}</span>
-            <h3>${item.role}</h3>
-            <div class="timeline-item__org">${item.organization}</div>
-            <p>${item.description}</p>
+          <article class="timeline-item reveal-up" data-delay="${idx * 60}">
+            <span class="timeline-item__period">${escapeHtml(item.period)}</span>
+            <h3>${escapeHtml(item.role)}</h3>
+            <div class="timeline-item__org">${escapeHtml(item.organization)}</div>
+            <p>${escapeHtml(item.description)}</p>
           </article>`
         )
         .join("");
@@ -157,11 +178,11 @@
       credEl.innerHTML = data.credentials
         .map(
           (c, idx) => `
-          <article class="credential-card spotlight-card reveal-up" data-delay="${idx * 80}">
-            <span class="credential-card__year">${c.year}</span>
+          <article class="credential-card reveal-up" data-delay="${idx * 60}">
+            <span class="credential-card__year">${escapeHtml(c.year)}</span>
             <div>
-              <h4>${c.title}</h4>
-              <span>${c.issuer}</span>
+              <h4>${escapeHtml(c.title)}</h4>
+              <span>${escapeHtml(c.issuer)}</span>
             </div>
           </article>`
         )
@@ -173,7 +194,9 @@
     const dotsEl = document.getElementById("testimonial-dots");
     if (slidesEl && dotsEl && Array.isArray(data.testimonials)) {
       const starSvg =
-        '<svg viewBox="0 0 24 24"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>';
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>';
+      const checkSvg =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="10"></circle></svg>';
 
       slidesEl.innerHTML = data.testimonials
         .map((t, idx) => {
@@ -184,14 +207,17 @@
             .join("")
             .toUpperCase();
           return `
-            <article class="testimonial-slide ${idx === 0 ? "is-active" : ""}" data-slide-idx="${idx}">
-              <div class="stars" aria-label="Đánh giá ${t.rating} trên 5 sao">${starSvg.repeat(t.rating || 5)}</div>
-              <blockquote>“${t.quote}”</blockquote>
+            <article class="testimonial-slide ${idx === 0 ? "is-active" : ""}" data-slide-idx="${idx}" aria-hidden="${idx !== 0}">
+              <div class="testimonial-meta-row">
+                <div class="stars" aria-label="Đánh giá ${t.rating || 5} trên 5 sao">${starSvg.repeat(t.rating || 5)}</div>
+                <span class="verified-patient">${checkSvg}<span>Người bệnh đã thăm khám</span></span>
+              </div>
+              <blockquote>“${escapeHtml(t.quote)}”</blockquote>
               <div class="testimonial-author">
-                <div class="testimonial-avatar">${initials}</div>
+                <div class="testimonial-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
                 <div>
-                  <strong>${t.name}</strong>
-                  <span>${t.meta}</span>
+                  <strong>${escapeHtml(t.name)}</strong>
+                  <span>${escapeHtml(t.meta)}</span>
                 </div>
               </div>
             </article>`;
@@ -200,8 +226,15 @@
 
       dotsEl.innerHTML = data.testimonials
         .map(
-          (_, idx) =>
-            `<button type="button" class="testimonial-dot ${idx === 0 ? "is-active" : ""}" data-dot-idx="${idx}" aria-label="Xem cảm nhận ${idx + 1}"></button>`
+          (_, idx) => `
+            <button
+              type="button"
+              class="testimonial-dot ${idx === 0 ? "is-active" : ""}"
+              data-dot-idx="${idx}"
+              role="tab"
+              aria-selected="${idx === 0}"
+              aria-label="Xem cảm nhận ${idx + 1} trên ${data.testimonials.length}"
+            ></button>`
         )
         .join("");
     }
@@ -214,10 +247,10 @@
           (row) => `
           <div class="schedule-row">
             <div>
-              <strong>${row.day}</strong>
-              <small>${row.hours}</small>
+              <strong>${escapeHtml(row.day)}</strong>
+              <small>${escapeHtml(row.hours)}</small>
             </div>
-            <span class="schedule-row__status">${row.status}</span>
+            <span class="schedule-row__status">${escapeHtml(row.status)}</span>
           </div>`
         )
         .join("");
@@ -230,13 +263,19 @@
         .map(
           (f, idx) => `
           <div class="faq-item ${idx === 0 ? "is-open" : ""}">
-            <button type="button" class="faq-trigger" aria-expanded="${idx === 0}">
-              <span>${f.question}</span>
+            <button
+              type="button"
+              id="faq-trigger-${idx}"
+              class="faq-trigger"
+              aria-expanded="${idx === 0}"
+              aria-controls="faq-panel-${idx}"
+            >
+              <span>${escapeHtml(f.question)}</span>
               <span class="faq-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel">
+            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="faq-trigger-${idx}">
               <div class="faq-panel__inner">
-                <p>${f.answer}</p>
+                <p>${escapeHtml(f.answer)}</p>
               </div>
             </div>
           </div>`
@@ -246,25 +285,77 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 2. PRELOADER & PAGE READY ORCHESTRATION
+   * 2. REAL-TIME CLINIC OPEN/CLOSED STATUS (VIETNAM TIME: ASIA/HO_CHI_MINH)
    * -------------------------------------------------------------------------- */
-  function initPreloader() {
-    const preloader = document.getElementById("preloader");
-    const finish = () => {
-      if (preloader) preloader.classList.add("is-done");
-      document.body.classList.add("page-ready");
-    };
+  function getVietnamNow() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(new Date());
 
-    if (prefersReducedMotion) {
-      finish();
-      return;
+      const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const weekdayStr = parts.find((p) => p.type === "weekday")?.value || "Mon";
+      const hour = parseInt(parts.find((p) => p.type === "hour")?.value || "0", 10) % 24;
+      const minute = parseInt(parts.find((p) => p.type === "minute")?.value || "0", 10);
+      return { day: weekdayMap[weekdayStr] ?? new Date().getDay(), minutes: hour * 60 + minute };
+    } catch {
+      const now = new Date();
+      return { day: now.getDay(), minutes: now.getHours() * 60 + now.getMinutes() };
+    }
+  }
+
+  function updateClinicLiveStatus() {
+    const { day, minutes } = getVietnamNow();
+    const isSunday = day === 0;
+    const openMin = isSunday ? 7 * 60 : 17 * 60;
+    const closeMin = 21 * 60;
+    const isOpen = minutes >= openMin && minutes < closeMin;
+
+    let headerMsg;
+    let heroMsg;
+    let badgeMsg;
+
+    if (isOpen) {
+      headerMsg = "Đang mở cửa khám (đến 21:00 hôm nay) • Nhận đặt hẹn trực tiếp";
+      heroMsg = isSunday
+        ? "Đang mở cửa khám Chủ nhật (07:00 – 21:00)"
+        : "Đang mở cửa khám ngoài giờ (17:00 – 21:00)";
+      badgeMsg = "Đang mở cửa";
+    } else if (minutes < openMin) {
+      const openTime = isSunday ? "07:00" : "17:00";
+      headerMsg = `Mở cửa lúc ${openTime} hôm nay • Đặt lịch online 24/7`;
+      heroMsg = `Mở cửa lúc ${openTime} hôm nay • T2–T7 (17:00–21:00) • CN (07:00–21:00)`;
+      badgeMsg = `Mở lúc ${openTime}`;
+    } else {
+      const nextIsSunday = day === 6;
+      const nextOpen = nextIsSunday ? "07:00 Chủ nhật" : "17:00 ngày mai";
+      headerMsg = `Ngoài giờ khám • Mở cửa lại lúc ${nextOpen} • Đặt lịch online 24/7`;
+      heroMsg = `Ngoài giờ khám • Mở lại lúc ${nextOpen} • Nhận đặt hẹn trước`;
+      badgeMsg = "Nhận lịch online";
     }
 
-    window.addEventListener("load", () => {
-      setTimeout(finish, 520);
+    const targets = [
+      { id: "header-live-status", text: headerMsg },
+      { id: "hero-live-status", text: heroMsg },
+      { id: "schedule-live-badge", text: badgeMsg }
+    ];
+
+    targets.forEach(({ id, text }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("is-closed", !isOpen);
+      const textNode = el.querySelector(".status-text");
+      if (textNode) textNode.textContent = text;
     });
-    // Fallback an toàn nếu ảnh tải chậm
-    setTimeout(finish, 1800);
+  }
+
+  function initClinicStatus() {
+    updateClinicLiveStatus();
+    setInterval(updateClinicLiveStatus, 60000);
   }
 
   /* --------------------------------------------------------------------------
@@ -283,48 +374,48 @@
       const next = current === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("doctor-profile-theme", next);
-      showToast(next === "dark" ? "Đã chuyển sang giao diện Tối dịu mắt" : "Đã chuyển sang giao diện Sáng tinh gọn");
+      showToast(next === "dark" ? "Đã chuyển sang giao diện Tối dịu mắt" : "Đã chuyển sang giao diện Sáng chuẩn y khoa");
     });
   }
 
   /* --------------------------------------------------------------------------
-   * 4. HEADER, SCROLL PROGRESS, ACTIVE NAV PILL & MOBILE DRAWER
+   * 4. FOCUS TRAP UTILITY (ACCESSIBLE MODAL & DRAWER)
+   * -------------------------------------------------------------------------- */
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function trapFocus(container, event) {
+    if (event.key !== "Tab") return;
+    const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+      (el) => el.offsetParent !== null && !el.closest("[hidden]")
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 5. HEADER, SCROLL PROGRESS, ACTIVE NAV & ACCESSIBLE MOBILE DRAWER
    * -------------------------------------------------------------------------- */
   function initNavigation() {
     const header = document.getElementById("site-header");
     const progressBar = document.getElementById("scroll-progress");
     const navLinks = Array.from(document.querySelectorAll(".nav__link"));
-    const navPill = document.getElementById("nav-pill");
     const sections = navLinks
       .map((link) => document.querySelector(link.getAttribute("href")))
       .filter(Boolean);
 
-    function movePillTo(linkEl) {
-      if (!navPill || !linkEl) return;
-      navPill.style.opacity = "1";
-      navPill.style.width = `${linkEl.offsetWidth}px`;
-      navPill.style.transform = `translateX(${linkEl.offsetLeft - 5}px)`;
-    }
-
-    navLinks.forEach((link) => {
-      link.addEventListener("mouseenter", () => movePillTo(link));
-    });
-
-    const navEl = document.getElementById("primary-nav");
-    if (navEl) {
-      navEl.addEventListener("mouseleave", () => {
-        const active = navLinks.find((l) => l.classList.contains("is-active"));
-        if (active) {
-          movePillTo(active);
-        } else if (navPill) {
-          navPill.style.opacity = "0";
-        }
-      });
-    }
-
     function onScroll() {
       const y = window.scrollY;
-      if (header) header.classList.toggle("is-scrolled", y > 24);
+      if (header) header.classList.toggle("is-scrolled", y > 16);
 
       if (progressBar) {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -332,7 +423,6 @@
         progressBar.style.transform = `scaleX(${ratio})`;
       }
 
-      // Active section detection
       let currentIdx = -1;
       const offset = y + 180;
       sections.forEach((sec, idx) => {
@@ -342,28 +432,41 @@
       navLinks.forEach((link, idx) => {
         const active = idx === currentIdx;
         link.classList.toggle("is-active", active);
-        if (active) movePillTo(link);
+        if (active) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
       });
-
-      if (currentIdx === -1 && navPill) {
-        navPill.style.opacity = "0";
-      }
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     onScroll();
 
-    // Mobile drawer
+    // Mobile drawer with focus management
     const menuToggle = document.getElementById("menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
+    let lastDrawerTrigger = null;
+
     const setDrawer = (open) => {
       if (!drawer || !menuToggle) return;
+      if (open) {
+        lastDrawerTrigger = document.activeElement;
+      }
       drawer.classList.toggle("is-open", open);
       drawer.setAttribute("aria-hidden", String(!open));
       menuToggle.classList.toggle("is-open", open);
       menuToggle.setAttribute("aria-expanded", String(open));
       document.body.classList.toggle("no-scroll", open);
+
+      if (open) {
+        const closeBtn = drawer.querySelector("[data-close-drawer]");
+        if (closeBtn) closeBtn.focus();
+      } else if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === "function") {
+        lastDrawerTrigger.focus();
+        lastDrawerTrigger = null;
+      }
     };
 
     if (menuToggle) {
@@ -373,53 +476,26 @@
     document.querySelectorAll("[data-close-drawer], .mobile-drawer__link").forEach((el) => {
       el.addEventListener("click", () => setDrawer(false));
     });
+
+    if (drawer) {
+      drawer.addEventListener("keydown", (e) => {
+        if (!drawer.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          setDrawer(false);
+        } else {
+          trapFocus(drawer, e);
+        }
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
-   * 5. SCROLL REVEAL & EASING NUMBER COUNTERS
+   * 6. SUBTLE SCROLL REVEAL & TIMELINE PROGRESS
    * -------------------------------------------------------------------------- */
-  function animateCounter(el) {
-    const target = parseFloat(el.dataset.countTo);
-    const suffix = el.dataset.suffix || "";
-    const decimals = parseInt(el.dataset.decimals || "0", 10);
-    if (Number.isNaN(target)) return;
-
-    if (prefersReducedMotion) {
-      el.textContent = formatNumber(target, decimals) + suffix;
-      return;
-    }
-
-    const duration = 1500;
-    const startTime = performance.now();
-
-    function frame(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      // Ease out quart
-      const eased = 1 - Math.pow(1 - progress, 4);
-      const current = target * eased;
-      el.textContent = formatNumber(current, decimals) + suffix;
-      if (progress < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        el.textContent = formatNumber(target, decimals) + suffix;
-      }
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  function formatNumber(num, decimals) {
-    if (decimals > 0) {
-      return num.toFixed(decimals).replace(".", ",");
-    }
-    return Math.round(num).toLocaleString("vi-VN");
-  }
-
   function initScrollReveal() {
-    const targets = document.querySelectorAll(".reveal-up, .reveal-scale");
+    const targets = document.querySelectorAll(".reveal-up");
     if (!("IntersectionObserver" in window) || prefersReducedMotion) {
       targets.forEach((el) => el.classList.add("is-visible"));
-      document.querySelectorAll("[data-count-to]").forEach(animateCounter);
       return;
     }
 
@@ -428,148 +504,44 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          const delay = parseInt(el.dataset.delay || "0", 10);
+          const delay = Math.min(parseInt(el.dataset.delay || "0", 10), 180);
           setTimeout(() => {
             el.classList.add("is-visible");
-            const counter = el.querySelector("[data-count-to]");
-            if (counter && !counter.dataset.counted) {
-              counter.dataset.counted = "1";
-              animateCounter(counter);
-            }
           }, delay);
           obs.unobserve(el);
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
 
     targets.forEach((el) => revealObserver.observe(el));
   }
 
-  /* --------------------------------------------------------------------------
-   * 6. CUSTOM CURSOR, MAGNETIC BUTTONS, 3D TILT & CARD SPOTLIGHT
-   * -------------------------------------------------------------------------- */
-  function initPointerEffects() {
-    if (isTouchDevice || prefersReducedMotion) return;
-
-    // Custom trailing lens cursor
-    const dot = document.getElementById("cursor-dot");
-    const ring = document.getElementById("cursor-ring");
-    if (dot && ring) {
-      let mx = -100,
-        my = -100,
-        rx = -100,
-        ry = -100;
-
-      document.addEventListener("mousemove", (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        document.body.classList.add("cursor-active");
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      });
-
-      document.addEventListener("mouseleave", () => {
-        document.body.classList.remove("cursor-active");
-      });
-
-      const loop = () => {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-
-      const interactiveSelector = "a, button, .specialty-tab, .faq-trigger, input, select, textarea";
-      document.addEventListener("mouseover", (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          document.body.classList.add("cursor-hover");
-        }
-      });
-      document.addEventListener("mouseout", (e) => {
-        if (e.target.closest(interactiveSelector)) {
-          document.body.classList.remove("cursor-hover");
-        }
-      });
-    }
-
-    // Magnetic buttons
-    document.querySelectorAll(".magnetic").forEach((btn) => {
-      btn.addEventListener("mousemove", (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "translate3d(0, 0, 0)";
-      });
-    });
-
-    // 3D Tilt on Portrait Stage
-    const stage = document.getElementById("portrait-stage");
-    if (stage) {
-      stage.addEventListener("mousemove", (e) => {
-        const rect = stage.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotY = px * 10;
-        const rotX = -py * 8;
-        stage.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-      });
-      stage.addEventListener("mouseleave", () => {
-        stage.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg)";
-      });
-    }
-
-    // Radial Spotlight on cards
-    document.addEventListener("mousemove", (e) => {
-      const card = e.target.closest(".spotlight-card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-   * 7. SCROLL PARALLAX & TIMELINE BEAM
-   * -------------------------------------------------------------------------- */
-  function initScrollChoreography() {
-    if (prefersReducedMotion) return;
-
-    const parallaxItems = Array.from(document.querySelectorAll("[data-parallax]"));
+  function initTimelineProgress() {
     const timelineContainer = document.getElementById("timeline-container");
     const timelineBeam = document.getElementById("timeline-beam");
     const timelineItems = Array.from(document.querySelectorAll(".timeline-item"));
+    if (!timelineContainer || !timelineBeam) return;
+
+    if (prefersReducedMotion) {
+      timelineBeam.style.height = "100%";
+      timelineItems.forEach((item) => item.classList.add("is-reached"));
+      return;
+    }
 
     let ticking = false;
-
     function update() {
       ticking = false;
-      const scrollY = window.scrollY;
       const vh = window.innerHeight;
+      const rect = timelineContainer.getBoundingClientRect();
+      const triggerPoint = vh * 0.65;
+      const progress = Math.min(Math.max((triggerPoint - rect.top) / rect.height, 0), 1);
+      timelineBeam.style.height = `${progress * 100}%`;
 
-      // Subtle hero parallax
-      if (scrollY < vh * 1.4) {
-        parallaxItems.forEach((el) => {
-          const speed = parseFloat(el.dataset.parallax || "0");
-          el.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
-        });
-      }
-
-      // Vertical timeline beam fill
-      if (timelineContainer && timelineBeam) {
-        const rect = timelineContainer.getBoundingClientRect();
-        const triggerPoint = vh * 0.62;
-        const progress = Math.min(Math.max((triggerPoint - rect.top) / rect.height, 0), 1);
-        timelineBeam.style.height = `${progress * 100}%`;
-
-        timelineItems.forEach((item) => {
-          const itemTop = item.getBoundingClientRect().top;
-          item.classList.toggle("is-reached", itemTop < triggerPoint);
-        });
-      }
+      timelineItems.forEach((item) => {
+        const itemTop = item.getBoundingClientRect().top;
+        item.classList.toggle("is-reached", itemTop < triggerPoint);
+      });
     }
 
     window.addEventListener(
@@ -586,7 +558,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 8. SPECIALTIES INTERACTIVE WORKSPACE
+   * 7. ACCESSIBLE SPECIALTIES TABS (KEYBOARD + SYMPTOM TAGS)
    * -------------------------------------------------------------------------- */
   function initSpecialties() {
     if (!Array.isArray(data.specialties) || data.specialties.length === 0) return;
@@ -596,6 +568,8 @@
     const tagEl = document.getElementById("detail-tag");
     const titleEl = document.getElementById("detail-title");
     const descEl = document.getElementById("detail-desc");
+    const symptomsWrap = document.getElementById("detail-symptoms-wrap");
+    const symptomsEl = document.getElementById("detail-symptoms");
     const durEl = document.getElementById("detail-duration");
     const recEl = document.getElementById("detail-recovery");
     const listEl = document.getElementById("detail-highlights");
@@ -613,7 +587,12 @@
         const active = idx === index;
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
       });
+
+      if (detailBox) {
+        detailBox.setAttribute("aria-labelledby", `specialty-tab-${index}`);
+      }
 
       const applyContent = () => {
         if (numEl) numEl.textContent = sp.number;
@@ -622,8 +601,18 @@
         if (descEl) descEl.textContent = sp.shortDesc;
         if (durEl) durEl.textContent = sp.duration;
         if (recEl) recEl.textContent = sp.recovery;
+        if (symptomsEl && symptomsWrap) {
+          if (Array.isArray(sp.symptoms) && sp.symptoms.length > 0) {
+            symptomsWrap.hidden = false;
+            symptomsEl.innerHTML = sp.symptoms
+              .map((sym) => `<span class="symptom-chip">${escapeHtml(sym)}</span>`)
+              .join("");
+          } else {
+            symptomsWrap.hidden = true;
+          }
+        }
         if (listEl) {
-          listEl.innerHTML = sp.highlights.map((h) => `<li>${h}</li>`).join("");
+          listEl.innerHTML = sp.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
         }
       };
 
@@ -632,16 +621,33 @@
         setTimeout(() => {
           applyContent();
           detailBox.classList.remove("is-switching");
-        }, 180);
+        }, 120);
       } else {
         applyContent();
       }
     }
 
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
-        const idx = parseInt(tab.dataset.specialtyIdx || "0", 10);
         if (idx !== activeIndex) renderDetail(idx, true);
+      });
+
+      tab.addEventListener("keydown", (e) => {
+        let nextIdx = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (e.key === "Home") {
+          nextIdx = 0;
+        } else if (e.key === "End") {
+          nextIdx = tabs.length - 1;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          renderDetail(nextIdx, true);
+          tabs[nextIdx].focus();
+        }
       });
     });
 
@@ -656,44 +662,68 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 9. TESTIMONIALS CAROUSEL (AUTO-PROGRESS, KEYBOARD & SWIPE)
+   * 8. WCAG 2.2 AA TESTIMONIALS CAROUSEL (PAUSE, FOCUS, KEYBOARD, POSITION)
    * -------------------------------------------------------------------------- */
   function initTestimonials() {
     const slides = Array.from(document.querySelectorAll(".testimonial-slide"));
     const dots = Array.from(document.querySelectorAll(".testimonial-dot"));
     const prevBtn = document.getElementById("prev-testimonial");
     const nextBtn = document.getElementById("next-testimonial");
+    const toggleBtn = document.getElementById("toggle-testimonial-autoplay");
+    const counterEl = document.getElementById("testimonial-counter");
     const stage = document.getElementById("testimonial-stage");
     const bar = document.getElementById("testimonial-progress-bar");
 
     if (slides.length === 0) return;
 
-    const AUTOPLAY_MS = 6500;
+    const AUTOPLAY_MS = 7000;
     let current = 0;
     let elapsed = 0;
-    let paused = false;
+    let userPaused = prefersReducedMotion;
+    let hoverPaused = false;
+    let focusPaused = false;
     let lastTick = performance.now();
+
+    function updatePauseButton() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      toggleBtn.setAttribute(
+        "aria-label",
+        userPaused ? "Tiếp tục tự động chuyển đánh giá" : "Tạm dừng tự động chuyển đánh giá"
+      );
+    }
 
     function goTo(nextIdx) {
       const total = slides.length;
       const target = (nextIdx + total) % total;
 
       slides.forEach((slide, idx) => {
-        slide.classList.remove("is-active", "is-prev");
-        if (idx === target) {
-          slide.classList.add("is-active");
-        } else if (idx === current) {
-          slide.classList.add("is-prev");
-        }
+        const active = idx === target;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
       });
 
-      dots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === target));
+      dots.forEach((dot, idx) => {
+        const active = idx === target;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+
       current = target;
       elapsed = 0;
+      if (bar) bar.style.width = "0%";
+      if (counterEl) counterEl.textContent = `${current + 1} / ${total}`;
     }
 
     if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        updatePauseButton();
+      });
+      updatePauseButton();
+    }
 
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
@@ -703,10 +733,24 @@
     });
 
     if (stage) {
-      stage.addEventListener("mouseenter", () => (paused = true));
-      stage.addEventListener("mouseleave", () => (paused = false));
+      stage.addEventListener("mouseenter", () => (hoverPaused = true));
+      stage.addEventListener("mouseleave", () => (hoverPaused = false));
+      stage.addEventListener("focusin", () => (focusPaused = true));
+      stage.addEventListener("focusout", (e) => {
+        if (!stage.contains(e.relatedTarget)) focusPaused = false;
+      });
 
-      // Touch swipe
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goTo(current + 1);
+        }
+      });
+
+      // Touch swipe support (supplemental to explicit buttons)
       let touchStartX = 0;
       stage.addEventListener(
         "touchstart",
@@ -727,11 +771,13 @@
       );
     }
 
+    goTo(0);
+
     function tick(now) {
       const dt = now - lastTick;
       lastTick = now;
 
-      if (!paused && !prefersReducedMotion) {
+      if (!userPaused && !hoverPaused && !focusPaused && !document.hidden && !prefersReducedMotion) {
         elapsed += dt;
         if (bar) {
           bar.style.width = `${Math.min((elapsed / AUTOPLAY_MS) * 100, 100)}%`;
@@ -747,7 +793,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 10. FAQ ACCORDION
+   * 9. FAQ ACCORDION
    * -------------------------------------------------------------------------- */
   function initFaq() {
     const items = Array.from(document.querySelectorAll(".faq-item"));
@@ -770,15 +816,19 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 11. BOOKING MODAL, SLOT CHIPS & FORM HANDLING
+   * 10. BOOKING MODAL, ACCESSIBLE VALIDATION & DYNAMIC TIME SLOTS
    * -------------------------------------------------------------------------- */
   const modal = document.getElementById("booking-modal");
+  const modalDialog = modal?.querySelector(".modal__dialog");
   const modalFormView = document.getElementById("modal-form-view");
   const modalSuccessView = document.getElementById("modal-success-view");
   const successSummary = document.getElementById("success-summary");
+  let lastModalTrigger = null;
 
   function openBookingModal(preselectedService) {
     if (!modal) return;
+    lastModalTrigger = document.activeElement;
+
     if (modalFormView) modalFormView.hidden = false;
     if (modalSuccessView) modalSuccessView.hidden = true;
 
@@ -790,6 +840,13 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
+
+    const firstInput = modal.querySelector("#modal-name");
+    if (firstInput) {
+      setTimeout(() => firstInput.focus(), 40);
+    } else if (modalDialog) {
+      modalDialog.focus();
+    }
   }
 
   function closeBookingModal() {
@@ -797,6 +854,11 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
+
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      lastModalTrigger.focus();
+      lastModalTrigger = null;
+    }
   }
 
   function showBookingSuccess({ name, service, date, slot }) {
@@ -810,6 +872,60 @@
       const dateStr = date ? ` ngày ${date.split("-").reverse().join("/")}` : "";
       successSummary.textContent = `Cảm ơn ${name}. Lịch dự kiến cho "${service}"${dateStr} (${slot}) đã được ghi nhận. Phòng khám ${data.fullName} (ĐT: ${data.contact?.hotlineDisplay || "0908 002 651"}) sẽ liên hệ xác nhận cùng bạn.`;
     }
+
+    const doneBtn = modalSuccessView?.querySelector("[data-close-modal]");
+    if (doneBtn) doneBtn.focus();
+  }
+
+  function validateField(input) {
+    if (!input) return "";
+    const val = input.value.trim();
+    if (input.name === "name") {
+      if (!val) return "Vui lòng nhập họ và tên người bệnh.";
+      if (val.length < 2) return "Họ và tên cần ít nhất 2 ký tự.";
+    }
+    if (input.name === "phone") {
+      const digits = val.replace(/\D/g, "");
+      if (!val) return "Vui lòng nhập số điện thoại hoặc Zalo để phòng khám xác nhận.";
+      if (digits.length < 9 || digits.length > 11) {
+        return "Số điện thoại chưa hợp lệ (vui lòng nhập 9–11 chữ số).";
+      }
+    }
+    return "";
+  }
+
+  function setFieldError(input, message) {
+    if (!input) return;
+    const errId = input.getAttribute("aria-describedby");
+    const errEl = errId ? document.getElementById(errId) : null;
+    if (message) {
+      input.setAttribute("aria-invalid", "true");
+      if (errEl) errEl.textContent = message;
+    } else {
+      input.removeAttribute("aria-invalid");
+      if (errEl) errEl.textContent = "";
+    }
+  }
+
+  function renderErrorSummary(summaryEl, errors) {
+    if (!summaryEl) return;
+    const listEl = summaryEl.querySelector(".error-summary__list");
+    if (!listEl) return;
+
+    if (errors.length === 0) {
+      summaryEl.hidden = true;
+      listEl.innerHTML = "";
+      return;
+    }
+
+    listEl.innerHTML = errors
+      .map(
+        ({ id, message }) =>
+          `<li><a href="#${escapeHtml(id)}">${escapeHtml(message)}</a></li>`
+      )
+      .join("");
+    summaryEl.hidden = false;
+    summaryEl.focus();
   }
 
   function initBooking() {
@@ -849,7 +965,7 @@
       group.innerHTML = slots
         .map(
           (sl, idx) =>
-            `<button type="button" class="slot-chip ${idx === 0 ? "is-selected" : ""}" data-slot="${sl}">${sl}</button>`
+            `<button type="button" class="slot-chip ${idx === 0 ? "is-selected" : ""}" data-slot="${sl}" aria-pressed="${idx === 0}">${sl}</button>`
         )
         .join("");
 
@@ -871,52 +987,103 @@
       }
     });
 
-    // Open & Close modal triggers
+    // Open & Close modal triggers + focus trap
     document.querySelectorAll("[data-open-booking]").forEach((btn) => {
       btn.addEventListener("click", () => openBookingModal());
     });
     document.querySelectorAll("[data-close-modal]").forEach((el) => {
       el.addEventListener("click", closeBookingModal);
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal?.classList.contains("is-open")) {
-        closeBookingModal();
-      }
-    });
+    if (modal) {
+      modal.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          closeBookingModal();
+        } else {
+          trapFocus(modal, e);
+        }
+      });
+    }
 
-    // Slot chips interaction (delegated so dynamic weekday/Sunday slots work seamlessly)
+    // Slot chips interaction (delegated, updates aria-pressed)
     document.querySelectorAll("[data-slot-group]").forEach((group) => {
       group.addEventListener("click", (e) => {
         const chip = e.target.closest(".slot-chip");
         if (!chip) return;
         const hiddenInput = group.parentElement.querySelector('input[name="slot"]');
-        group.querySelectorAll(".slot-chip").forEach((c) => c.classList.remove("is-selected"));
+        group.querySelectorAll(".slot-chip").forEach((c) => {
+          c.classList.remove("is-selected");
+          c.setAttribute("aria-pressed", "false");
+        });
         chip.classList.add("is-selected");
+        chip.setAttribute("aria-pressed", "true");
         if (hiddenInput) hiddenInput.value = chip.dataset.slot || chip.textContent.trim();
       });
     });
 
-    // Handle both forms
-    ["inline-booking-form", "modal-booking-form"].forEach((formId) => {
+    // Wire up both forms with accessible blur validation + focusable error summary
+    [
+      { formId: "inline-booking-form", summaryId: "inline-error-summary" },
+      { formId: "modal-booking-form", summaryId: "modal-error-summary" }
+    ].forEach(({ formId, summaryId }) => {
       const form = document.getElementById(formId);
+      const summaryEl = document.getElementById(summaryId);
       if (!form) return;
+
       syncFormSlots(form);
+
+      const validatedInputs = Array.from(form.querySelectorAll('input[name="name"], input[name="phone"]'));
+      validatedInputs.forEach((input) => {
+        input.addEventListener("blur", () => {
+          if (input.value.trim() !== "" || input.getAttribute("aria-invalid") === "true") {
+            setFieldError(input, validateField(input));
+          }
+        });
+        input.addEventListener("input", () => {
+          if (input.getAttribute("aria-invalid") === "true") {
+            setFieldError(input, validateField(input));
+          }
+        });
+      });
+
+      if (summaryEl) {
+        summaryEl.addEventListener("click", (e) => {
+          const link = e.target.closest("a[href^='#']");
+          if (!link) return;
+          const targetId = link.getAttribute("href").slice(1);
+          const field = document.getElementById(targetId);
+          if (field) {
+            e.preventDefault();
+            field.focus();
+          }
+        });
+      }
 
       form.addEventListener("submit", (e) => {
         e.preventDefault();
+        const errors = [];
+
+        validatedInputs.forEach((input) => {
+          const message = validateField(input);
+          setFieldError(input, message);
+          if (message) {
+            errors.push({ id: input.id, message });
+          }
+        });
+
+        if (errors.length > 0) {
+          // Preserve all user input — never reset form on validation error
+          renderErrorSummary(summaryEl, errors);
+          return;
+        }
+
+        renderErrorSummary(summaryEl, []);
+
         const fd = new FormData(form);
         const name = (fd.get("name") || "").toString().trim();
-        const phone = (fd.get("phone") || "").toString().trim();
         const service = (fd.get("service") || "").toString().trim();
         const date = (fd.get("date") || "").toString().trim();
         const slot = (fd.get("slot") || "").toString().trim();
-
-        if (!name || phone.replace(/\D/g, "").length < 9) {
-          showToast("Vui lòng nhập họ tên và số điện thoại hợp lệ (ít nhất 9 số).");
-          const invalidField = !name ? form.querySelector('[name="name"]') : form.querySelector('[name="phone"]');
-          if (invalidField) invalidField.focus();
-          return;
-        }
 
         showBookingSuccess({ name, service, date, slot });
         form.reset();
@@ -928,7 +1095,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 12. TOAST NOTIFICATION
+   * 11. TOAST NOTIFICATION
    * -------------------------------------------------------------------------- */
   let toastTimer = null;
   function showToast(message) {
@@ -947,12 +1114,11 @@
    * -------------------------------------------------------------------------- */
   hydrateBindings();
   renderDynamicSections();
-  initPreloader();
+  initClinicStatus();
   initTheme();
   initNavigation();
   initScrollReveal();
-  initPointerEffects();
-  initScrollChoreography();
+  initTimelineProgress();
   initSpecialties();
   initTestimonials();
   initFaq();

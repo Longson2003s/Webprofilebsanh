@@ -57,318 +57,355 @@
   }
   </script>
 
-  <!-- Google Fonts với hỗ trợ dấu tiếng Việt chuẩn xác -->
+  <!-- Google Fonts chuẩn Y khoa, dễ đọc cho mọi lứa tuổi và hỗ trợ đầy đủ dấu tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Preloader mượt mà khi mở trang -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <div class="preloader__ring">
-        <svg viewBox="0 0 120 120" class="preloader__svg">
-          <circle cx="60" cy="60" r="52" class="preloader__track"></circle>
-          <circle cx="60" cy="60" r="52" class="preloader__arc"></circle>
-        </svg>
-        <span class="preloader__mark" data-bind="brandMark">BS.Á</span>
-      </div>
-      <div class="preloader__caption">Đang tải hồ sơ phòng khám</div>
-    </div>
-  </div>
+  <!-- Liên kết bỏ qua điều hướng cho bàn phím & trình đọc màn hình (WCAG 2.2) -->
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
 
-  <!-- Thanh tiến độ cuộn trang -->
+  <!-- Thanh tiến độ đọc trang -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Con trỏ tương tác hiện đại (chỉ hiển thị trên thiết bị có chuột) -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- Thanh điều hướng nổi hiệu ứng kính mờ -->
+  <!-- ==================== HEADER & CLINICAL UTILITY BAR ==================== -->
   <header class="site-header" id="site-header">
-    <div class="container header__inner">
-      <a href="#top" class="brand" aria-label="Về đầu trang">
-        <span class="brand__badge" data-bind="brandMark">BS.Á</span>
-        <span class="brand__text">
-          <strong data-bind="shortName">BS. Bùi Ánh</strong>
-          <small>Nội tổng hợp &amp; Tim mạch</small>
-        </span>
-      </a>
+    <!-- Thanh thông tin nhanh cho người bệnh (Trạng thái mở cửa, Địa chỉ, Hotline) -->
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <div class="utility-bar__status" id="header-live-status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Khám hằng ngày: T2–T7 (17:00–21:00) • Chủ nhật (07:00–21:00)</span>
+        </div>
+        <div class="utility-bar__links">
+          <a class="utility-link" href="https://www.google.com/maps/search/?api=1&amp;query=359%2F10+Qu%E1%BB%91c+l%E1%BB%99+1A%2C+Ph%C6%B0%E1%BB%9Dng+Th%E1%BA%A1nh+L%E1%BB%99c%2C+Qu%E1%BA%ADn+12%2C+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>359/10 QL1A, P. Thạnh Lộc, Q.12</span>
+          </a>
+          <a class="utility-link utility-link--strong" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>Hotline / Zalo: <strong data-bind="contact.hotlineDisplay">0908 002 651</strong></span>
+          </a>
+        </div>
+      </div>
+    </div>
 
-      <nav class="nav" id="primary-nav" aria-label="Điều hướng chính">
-        <span class="nav__pill" id="nav-pill" aria-hidden="true"></span>
-        <a href="#gioi-thieu" class="nav__link">Giới thiệu</a>
-        <a href="#chuyen-mon" class="nav__link">Chuyên môn</a>
-        <a href="#hanh-trinh" class="nav__link">Pháp lý &amp; CCHN</a>
-        <a href="#cam-nhan" class="nav__link">Bệnh nhân</a>
-        <a href="#lich-kham" class="nav__link">Lịch khám</a>
-      </nav>
+    <!-- Thanh điều hướng chính -->
+    <div class="header-main">
+      <div class="container header__inner">
+        <a href="#top" class="brand" aria-label="Bác sĩ Bùi Ánh — Về đầu trang">
+          <span class="brand__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"></path>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong data-bind="shortName">BS. Bùi Ánh</strong>
+            <small>Nội tổng hợp &amp; Nội tim mạch</small>
+          </span>
+        </a>
 
-      <div class="header__actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng tối" title="Đổi giao diện Sáng / Tối">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+        <nav class="nav" id="primary-nav" aria-label="Điều hướng chính">
+          <a href="#gioi-thieu" class="nav__link">Giới thiệu</a>
+          <a href="#chuyen-mon" class="nav__link">Chuyên môn</a>
+          <a href="#quy-trinh" class="nav__link">Quy trình khám</a>
+          <a href="#hanh-trinh" class="nav__link">Pháp lý &amp; CCHN</a>
+          <a href="#lich-kham" class="nav__link">Lịch khám</a>
+        </nav>
 
-        <button class="btn btn--primary btn--sm magnetic" type="button" data-open-booking>
-          <span>Đặt lịch khám</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14m-6-6 6 6-6 6"></path>
-          </svg>
-        </button>
+        <div class="header__actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng tối" title="Đổi giao diện Sáng / Tối">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
+          <button class="btn btn--primary btn--sm" type="button" data-open-booking>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+            <span>Đặt lịch khám</span>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Menu Mobile -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <!-- Menu Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
     <div class="mobile-drawer__backdrop" data-close-drawer></div>
     <div class="mobile-drawer__panel">
-      <div class="mobile-drawer__links">
-        <a href="#gioi-thieu" class="mobile-drawer__link">Giới thiệu</a>
-        <a href="#chuyen-mon" class="mobile-drawer__link">Chuyên môn sâu</a>
-        <a href="#hanh-trinh" class="mobile-drawer__link">Pháp lý &amp; Chứng chỉ</a>
-        <a href="#cam-nhan" class="mobile-drawer__link">Cảm nhận bệnh nhân</a>
-        <a href="#lich-kham" class="mobile-drawer__link">Lịch khám &amp; Hỏi đáp</a>
+      <div class="mobile-drawer__head">
+        <span class="brand__text">
+          <strong data-bind="shortName">BS. Bùi Ánh</strong>
+          <small>Phòng khám Nội tổng hợp</small>
+        </span>
+        <button class="icon-btn" type="button" data-close-drawer aria-label="Đóng menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
       </div>
+      <nav class="mobile-drawer__links" aria-label="Điều hướng di động">
+        <a href="#gioi-thieu" class="mobile-drawer__link">Về bác sĩ &amp; phòng khám</a>
+        <a href="#chuyen-mon" class="mobile-drawer__link">Phạm vi chuyên môn</a>
+        <a href="#quy-trinh" class="mobile-drawer__link">Quy trình thăm khám</a>
+        <a href="#hanh-trinh" class="mobile-drawer__link">Hồ sơ pháp lý &amp; CCHN</a>
+        <a href="#cam-nhan" class="mobile-drawer__link">Cảm nhận người bệnh</a>
+        <a href="#lich-kham" class="mobile-drawer__link">Lịch khám &amp; Hỏi đáp</a>
+      </nav>
       <div class="mobile-drawer__footer">
         <button class="btn btn--primary btn--full" type="button" data-open-booking>Đặt lịch khám ngay</button>
-        <a class="btn btn--outline btn--full" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+        <a class="btn btn--secondary btn--full" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
           Gọi hotline: <span data-bind="contact.hotlineDisplay">0908 002 651</span>
+        </a>
+        <a class="btn btn--outline btn--full" data-bind-href="contact.zaloUrl" href="https://zalo.me/0908002651" target="_blank" rel="noopener">
+          Nhắn tin tư vấn qua Zalo
         </a>
       </div>
     </div>
   </div>
 
-  <main id="top">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="orb orb--1" data-parallax="0.12"></div>
-        <div class="orb orb--2" data-parallax="-0.08"></div>
-        <div class="hero__grid"></div>
-      </div>
+  <main id="main-content" tabindex="-1">
+    <div id="top"></div>
 
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero__layout">
         <div class="hero__content">
-          <div class="availability-pill reveal-up">
-            <span class="pulse-dot"></span>
-            <span data-bind="availabilityText">Làm việc hằng ngày: T2–T7 (17:00–21:00) • Chủ nhật (07:00–21:00)</span>
+          <div class="live-status-pill" id="hero-live-status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text" data-bind="availabilityText">Làm việc hằng ngày: T2–T7 (17:00–21:00) • Chủ nhật (07:00–21:00)</span>
           </div>
 
-          <p class="hero__eyebrow reveal-up" data-delay="80" data-bind="eyebrow">
+          <p class="hero__eyebrow" data-bind="eyebrow">
             PHÒNG KHÁM NỘI TỔNG HỢP • CHUYÊN KHOA NỘI TIM MẠCH
           </p>
 
-          <h1 class="hero__title">
-            <span class="mask-line">
-              <span class="mask-line__inner" data-bind="heroHeadlineLine1">Chăm sóc trái tim khỏe,</span>
-            </span>
-            <span class="mask-line">
-              <span class="mask-line__inner hero__title-italic" data-bind="heroHeadlineLine2">vững vàng nền tảng nội khoa.</span>
-            </span>
+          <h1 class="hero__title" id="hero-heading">
+            <span data-bind="heroHeadlineLine1">Chăm sóc trái tim khỏe,</span>
+            <span class="hero__title-accent" data-bind="heroHeadlineLine2">vững vàng nền tảng nội khoa.</span>
           </h1>
 
-          <p class="hero__lead reveal-up" data-delay="220" data-bind="heroSummary">
+          <p class="hero__lead" data-bind="heroSummary">
             Trực tiếp thăm khám, tầm soát và điều trị chuyên sâu các bệnh lý Nội tổng hợp &amp; Nội tim mạch với phác đồ chuẩn y khoa, lắng nghe tận tâm và lịch khám linh hoạt ngoài giờ hằng ngày tại Quận 12, TP. Hồ Chí Minh.
           </p>
 
-          <div class="hero__actions reveal-up" data-delay="300">
-            <button class="btn btn--primary btn--lg magnetic" type="button" data-open-booking>
-              <span>Đặt lịch khám cùng Bác sĩ</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-open-booking>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
               </svg>
+              <span>Đặt lịch khám cùng Bác sĩ</span>
             </button>
 
-            <a href="#chuyen-mon" class="btn btn--ghost btn--lg magnetic">
-              <span>Khám phá chuyên môn</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 5v14m-6-6 6 6 6-6"></path>
+            <a class="btn btn--secondary btn--lg" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
+              <span>Gọi tư vấn: <span data-bind="contact.hotlineDisplay">0908 002 651</span></span>
             </a>
           </div>
 
-          <div class="hero__trust reveal-up" data-delay="380">
-            <div class="trust-item">
-              <span class="trust-item__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <div class="hero__trust" aria-label="Thông tin chứng nhận pháp lý và chuyên môn">
+            <div class="trust-card">
+              <span class="trust-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
               </span>
               <div>
                 <strong>Sở Y tế TP.HCM cấp phép</strong>
                 <span>GPHĐ: 10300/HCM-GPHĐ • CCHN: 001427</span>
               </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-item__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>
+            <div class="trust-card">
+              <span class="trust-card__icon trust-card__icon--health" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>
               </span>
               <div>
-                <strong>Nội Tổng hợp &amp; Nội Tim mạch</strong>
-                <span>Bác sĩ Bùi Ánh trực tiếp khám &amp; tư vấn 1:1</span>
+                <strong>Bác sĩ Bùi Ánh trực tiếp khám 1:1</strong>
+                <span>Chuyên khoa Nội tổng hợp &amp; Nội tim mạch</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Khung chân dung hiệu ứng 3D Tilt + Parallax Floating Cards -->
-        <div class="hero__visual reveal-scale" data-delay="180">
-          <div class="portrait-stage" id="portrait-stage" data-tilt>
-            <!-- Vòng tròn quỹ đạo nhịp tim & chuẩn y khoa xoay chậm phía sau -->
-            <svg class="iris-orbit" viewBox="0 0 420 420" aria-hidden="true">
-              <circle cx="210" cy="210" r="196" class="iris-orbit__ring iris-orbit__ring--outer"></circle>
-              <circle cx="210" cy="210" r="168" class="iris-orbit__ring iris-orbit__ring--inner"></circle>
-              <circle cx="210" cy="14" r="5" class="iris-orbit__dot"></circle>
-              <circle cx="378" cy="210" r="4" class="iris-orbit__dot iris-orbit__dot--gold"></circle>
-            </svg>
-
-            <div class="portrait-frame">
+        <!-- Thẻ chân dung Bác sĩ chuẩn Y khoa (không che khuất ảnh, hiển thị rõ ràng, trang trọng) -->
+        <div class="hero__visual">
+          <div class="doctor-card">
+            <div class="doctor-card__media">
+              <span class="verified-ribbon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                <span>Phụ trách chuyên môn kỹ thuật</span>
+              </span>
               <img
                 src="assets/images/doctor-portrait.jpg"
-                alt="Chân dung Bác sĩ Bùi Ánh – Chuyên khoa Nội tổng hợp & Nội tim mạch"
-                class="portrait-frame__img"
+                alt="Chân dung Bác sĩ Bùi Ánh – Chuyên khoa Nội tổng hợp &amp; Nội tim mạch"
+                class="doctor-card__img"
                 data-bind-src="portraitImage"
+                width="682"
+                height="1024"
                 loading="eager"
+                fetchpriority="high"
               />
-              <div class="portrait-frame__sheen" aria-hidden="true"></div>
-
-              <div class="portrait-plate">
-                <div class="portrait-plate__title" data-bind="fullName">Bác sĩ Bùi Ánh</div>
-                <div class="portrait-plate__sub" data-bind="honorific">Chuyên khoa Nội tổng hợp &amp; Nội tim mạch</div>
-              </div>
             </div>
 
-            <!-- Thẻ nổi Glassmorphism Parallax 1 -->
-            <div class="float-card float-card--top" data-parallax="-0.06">
-              <div class="float-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <div class="doctor-card__body">
+              <div class="doctor-card__identity">
+                <h2 class="doctor-card__name" data-bind="fullName">Bác sĩ Bùi Ánh</h2>
+                <p class="doctor-card__role" data-bind="honorific">Chuyên khoa Nội tổng hợp &amp; Nội tim mạch</p>
               </div>
-              <div>
-                <div class="float-card__value">GPHĐ 10300/HCM</div>
-                <div class="float-card__label">Sở Y tế TP.HCM cấp phép</div>
-              </div>
-            </div>
-
-            <!-- Thẻ nổi Glassmorphism Parallax 2 -->
-            <div class="float-card float-card--bottom" data-parallax="0.07">
-              <div class="float-card__metric">
-                <span class="float-card__badge">12+</span>
-                <div>
-                  <div class="float-card__value">Năm cấp CCHN</div>
-                  <div class="float-card__label">Nội tổng hợp • Nội tim mạch</div>
+              <div class="doctor-card__badges">
+                <div class="doctor-mini-stat">
+                  <span class="doctor-mini-stat__val">12+ năm</span>
+                  <span class="doctor-mini-stat__lbl">Cấp CCHN từ 2014</span>
+                </div>
+                <div class="doctor-mini-stat">
+                  <span class="doctor-mini-stat__val">QĐ 1236</span>
+                  <span class="doctor-mini-stat__lbl">Bổ sung Nội tim mạch</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <a href="#gioi-thieu" class="scroll-cue" aria-label="Cuộn xuống xem giới thiệu">
-        <span class="scroll-cue__mouse">
-          <span class="scroll-cue__wheel"></span>
-        </span>
-        <span class="scroll-cue__label">Cuộn xuống</span>
-      </a>
     </section>
 
-    <!-- ==================== KINETIC MARQUEE ==================== -->
-    <section class="marquee-band" aria-label="Phạm vi chuyên môn và thông tin pháp lý">
-      <div class="marquee" id="marquee-track">
-        <!-- Tự động nhân bản từ profile-data.js -->
+    <!-- ==================== CLINICAL QUICK-INFO BAR ==================== -->
+    <section class="quick-bar" aria-label="Thông tin nhanh phòng khám">
+      <div class="container">
+        <div class="quick-bar__grid">
+          <div class="quick-bar__item">
+            <span class="quick-bar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+            <div>
+              <span class="quick-bar__label">Giờ khám hằng ngày</span>
+              <strong class="quick-bar__val">T2–T7: 17:00–21:00 • CN: 07:00–21:00</strong>
+            </div>
+          </div>
+
+          <a class="quick-bar__item quick-bar__item--link" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+            <span class="quick-bar__icon quick-bar__icon--health" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </span>
+            <div>
+              <span class="quick-bar__label">Hotline / Zalo đặt lịch</span>
+              <strong class="quick-bar__val" data-bind="contact.hotlineDisplay">0908 002 651</strong>
+            </div>
+          </a>
+
+          <a class="quick-bar__item quick-bar__item--link" href="https://www.google.com/maps/search/?api=1&amp;query=359%2F10+Qu%E1%BB%91c+l%E1%BB%99+1A%2C+Ph%C6%B0%E1%BB%9Dng+Th%E1%BA%A1nh+L%E1%BB%99c%2C+Qu%E1%BA%ADn+12%2C+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">
+            <span class="quick-bar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </span>
+            <div>
+              <span class="quick-bar__label">Địa chỉ phòng khám</span>
+              <strong class="quick-bar__val">359/10 QL1A, P. Thạnh Lộc, Q.12</strong>
+            </div>
+          </a>
+
+          <a class="quick-bar__item quick-bar__item--link" href="#hanh-trinh">
+            <span class="quick-bar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <span class="quick-bar__label">Giấy phép Sở Y tế</span>
+              <strong class="quick-bar__val">10300/HCM-GPHĐ</strong>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== ABOUT & BENTO METRICS ==================== -->
-    <section class="section" id="gioi-thieu">
+    <!-- ==================== ABOUT & CLINICAL METRICS ==================== -->
+    <section class="section" id="gioi-thieu" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-head reveal-up">
           <span class="section-tag" data-bind="about.sectionTag">VỀ BÁC SĨ &amp; PHÒNG KHÁM</span>
-          <h2 class="section-title" data-bind="about.title">Chẩn đoán toàn diện, điều trị bền vững từ sự thấu hiểu</h2>
+          <h2 class="section-title" id="about-heading" data-bind="about.title">Chẩn đoán toàn diện, điều trị bền vững từ sự thấu hiểu</h2>
         </div>
 
-        <!-- Bento Grid có hiệu ứng đèn spotlight theo chuột -->
         <div class="bento-grid">
-          <!-- Card 1: Triết lý nghề y (Nền xanh y khoa đậm sang trọng) -->
-          <article class="bento-card bento-card--quote spotlight-card reveal-up">
-            <div class="bento-card__eyebrow">TRIẾT LÝ ĐIỀU TRỊ</div>
-            <blockquote class="editorial-quote" data-bind="about.quote">
-              “Trong điều trị nội khoa và tim mạch, người thầy thuốc không chỉ kê đơn, mà cần giải thích rõ ràng để người bệnh chủ động bảo vệ sức khỏe của chính mình.”
-            </blockquote>
+          <!-- Card 1: Triết lý nghề y -->
+          <article class="bento-card bento-card--quote reveal-up">
+            <div>
+              <div class="bento-card__eyebrow">TRIẾT LÝ ĐIỀU TRỊ</div>
+              <blockquote class="editorial-quote" data-bind="about.quote">
+                “Trong điều trị nội khoa và tim mạch, người thầy thuốc không chỉ kê đơn, mà cần giải thích rõ ràng để người bệnh chủ động bảo vệ sức khỏe của chính mình.”
+              </blockquote>
+            </div>
             <div class="signature-row">
-              <div class="signature-line"></div>
-              <span data-bind="shortName">BS. Bùi Ánh</span>
+              <div class="signature-line" aria-hidden="true"></div>
+              <span data-bind="fullName">Bác sĩ Bùi Ánh</span>
             </div>
           </article>
 
           <!-- Card 2: Tiểu sử chi tiết -->
-          <article class="bento-card bento-card--bio spotlight-card reveal-up" data-delay="100">
+          <article class="bento-card bento-card--bio reveal-up" data-delay="80">
             <div class="bento-card__eyebrow">HỒ SƠ CHUYÊN MÔN &amp; ĐƠN VỊ</div>
             <div class="bio-paragraphs" id="about-paragraphs"></div>
-            <div class="bio-chips" id="about-chips">
-              <span class="chip">Chuyên khoa Nội Tim mạch</span>
-              <span class="chip">Chuyên khoa Nội Tổng hợp</span>
-              <span class="chip">Kiểm soát Tăng huyết áp</span>
-              <span class="chip">Quản lý Đái tháo đường</span>
-              <span class="chip">Khám Nội khoa Tiền phẫu</span>
-            </div>
+            <div class="bio-chips" id="about-chips" aria-label="Lĩnh vực chuyên môn trọng tâm"></div>
           </article>
 
-          <!-- Card 3: 4 Con số thống kê nhảy số khi cuộn tới -->
+          <!-- Card 3: 4 Con số thống kê -->
           <div class="stats-strip" id="stats-grid"></div>
 
-          <!-- Card 4: Không gian phòng khám hiện đại -->
-          <article class="bento-card bento-card--clinic spotlight-card reveal-up" data-delay="120">
+          <!-- Card 4: Không gian phòng khám -->
+          <article class="bento-card bento-card--clinic reveal-up" data-delay="80">
             <div class="clinic-visual">
               <img
                 src="assets/images/clinic-interior.jpg"
-                alt="Không gian Phòng khám Nội tổng hợp – Công ty TNHH Muống Biển"
+                alt="Không gian Phòng khám Nội tổng hợp – Công ty TNHH Muống Biển sạch sẽ, yên tĩnh và đầy đủ thiết bị theo dõi sinh hiệu"
                 data-bind-src="clinicImage"
+                width="1376"
+                height="768"
                 loading="lazy"
               />
               <div class="clinic-visual__overlay">
                 <span class="clinic-pill">GPHĐ: 10300/HCM-GPHĐ • Phường Thạnh Lộc, Quận 12</span>
-                <h3>Phòng khám Nội tổng hợp – Công ty TNHH Muống Biển</h3>
+                <h3>Không gian thăm khám yên tĩnh, riêng tư và chuẩn mực y khoa</h3>
               </div>
             </div>
           </article>
 
-          <!-- Card 5: 3 Nguyên tắc cốt lõi -->
+          <!-- Card 5: 3 Nguyên tắc điều trị -->
           <div class="principles-grid" id="principles-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SPECIALTIES / CHUYÊN MÔN SÂU ==================== -->
-    <section class="section section--tinted" id="chuyen-mon">
+    <!-- ==================== SPECIALTIES / PHẠM VI CHUYÊN MÔN ==================== -->
+    <section class="section section--tinted" id="chuyen-mon" aria-labelledby="specialties-heading">
       <div class="container">
         <div class="section-head section-head--split reveal-up">
           <div>
             <span class="section-tag">PHẠM VI CHUYÊN MÔN</span>
-            <h2 class="section-title">Các lĩnh vực thăm khám &amp; điều trị trọng tâm</h2>
+            <h2 class="section-title" id="specialties-heading">Các lĩnh vực thăm khám &amp; điều trị trọng tâm</h2>
           </div>
           <p class="section-subtitle">
-            Chọn từng nhóm chuyên khoa bên dưới để xem chi tiết nội dung thăm khám, thời gian dự kiến và lộ trình theo dõi cùng Bác sĩ Bùi Ánh.
+            Chọn từng nhóm chuyên khoa bên dưới để xem triệu chứng thường gặp, nội dung thăm khám, thời gian dự kiến và lộ trình theo dõi cùng Bác sĩ Bùi Ánh.
           </p>
         </div>
 
         <div class="specialty-workspace">
           <!-- Danh sách tab chuyên khoa -->
-          <div class="specialty-list" id="specialty-list" role="tablist" aria-label="Danh sách chuyên môn"></div>
+          <div class="specialty-list" id="specialty-list" role="tablist" aria-label="Danh sách chuyên khoa thăm khám" aria-orientation="vertical"></div>
 
-          <!-- Bảng chi tiết chuyển động mượt mà -->
-          <div class="specialty-detail spotlight-card reveal-up" id="specialty-detail" role="tabpanel" aria-live="polite">
+          <!-- Bảng chi tiết chuyên khoa -->
+          <div class="specialty-detail reveal-up" id="specialty-detail" role="tabpanel" aria-live="polite" tabindex="0">
             <div class="specialty-detail__top">
               <span class="specialty-detail__num" id="detail-num">01</span>
               <span class="specialty-detail__tag" id="detail-tag">Chuyên sâu</span>
@@ -376,9 +413,15 @@
             <h3 class="specialty-detail__title" id="detail-title"></h3>
             <p class="specialty-detail__desc" id="detail-desc"></p>
 
+            <!-- Triệu chứng thường gặp giúp người bệnh dễ nhận diện -->
+            <div class="specialty-symptoms" id="detail-symptoms-wrap">
+              <div class="specialty-block-label">Triệu chứng &amp; nhu cầu thường gặp</div>
+              <div class="symptom-chips" id="detail-symptoms"></div>
+            </div>
+
             <div class="specialty-metrics">
               <div class="s-metric">
-                <span class="s-metric__label">Thời gian thăm khám</span>
+                <span class="s-metric__label">Thời gian thăm khám dự kiến</span>
                 <strong class="s-metric__val" id="detail-duration"></strong>
               </div>
               <div class="s-metric">
@@ -388,18 +431,18 @@
             </div>
 
             <div class="specialty-highlights">
-              <div class="specialty-highlights__label">Nội dung trọng tâm khi thăm khám</div>
+              <div class="specialty-block-label">Nội dung trọng tâm khi thăm khám</div>
               <ul class="check-list" id="detail-highlights"></ul>
             </div>
 
             <div class="specialty-detail__cta">
-              <button class="btn btn--primary magnetic" type="button" id="detail-book-btn">
+              <button class="btn btn--primary" type="button" id="detail-book-btn">
                 <span>Đặt lịch khám chuyên khoa này</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14m-6-6 6 6-6 6"></path>
                 </svg>
               </button>
-              <a class="btn btn--ghost" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+              <a class="btn btn--secondary" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
                 Gọi tư vấn: <span data-bind="contact.hotlineDisplay">0908 002 651</span>
               </a>
             </div>
@@ -408,16 +451,43 @@
       </div>
     </section>
 
+    <!-- ==================== CARE JOURNEY / QUY TRÌNH THĂM KHÁM ==================== -->
+    <section class="section" id="quy-trinh" aria-labelledby="journey-steps-heading">
+      <div class="container">
+        <div class="section-head section-head--split reveal-up">
+          <div>
+            <span class="section-tag">QUY TRÌNH CHĂM SÓC NGƯỜI BỆNH</span>
+            <h2 class="section-title" id="journey-steps-heading">4 bước thăm khám rõ ràng, nhẹ nhàng và không chờ đợi</h2>
+          </div>
+          <p class="section-subtitle">
+            Mỗi buổi khám được sắp xếp đủ thời gian để Bác sĩ lắng nghe đầy đủ triệu chứng, rà soát toa thuốc cũ và giải thích phác đồ dễ hiểu cho người bệnh và gia đình.
+          </p>
+        </div>
+
+        <ol class="care-steps" id="care-steps-grid"></ol>
+
+        <div class="prep-callout reveal-up" role="note">
+          <span class="prep-callout__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          </span>
+          <div>
+            <strong>Chuẩn bị nhỏ giúp buổi khám hiệu quả hơn:</strong>
+            <span>Quý cô chú và anh chị nên mang theo sổ khám cũ, kết quả xét nghiệm máu/điện tâm đồ gần nhất (nếu có) và vỉ hoặc toa thuốc đang uống hằng ngày.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== JOURNEY & CREDENTIALS ==================== -->
-    <section class="section" id="hanh-trinh">
+    <section class="section section--tinted" id="hanh-trinh" aria-labelledby="credentials-heading">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="section-tag">HÀNH TRÌNH &amp; PHÁP LÝ</span>
-          <h2 class="section-title">Quá trình công tác, chứng chỉ hành nghề &amp; giấy phép hoạt động</h2>
+          <span class="section-tag">HÀNH TRÌNH &amp; PHÁP LÝ MINH BẠCH</span>
+          <h2 class="section-title" id="credentials-heading">Quá trình công tác, chứng chỉ hành nghề &amp; giấy phép hoạt động</h2>
         </div>
 
         <div class="journey-layout">
-          <!-- Timeline dọc có tia sáng chạy theo thao tác cuộn trang -->
+          <!-- Timeline dọc -->
           <div class="timeline" id="timeline-container">
             <div class="timeline__rail" aria-hidden="true">
               <div class="timeline__beam" id="timeline-beam"></div>
@@ -426,10 +496,11 @@
           </div>
 
           <!-- Cột bằng cấp & chứng nhận pháp lý -->
-          <aside class="credentials-panel">
+          <aside class="credentials-panel" aria-label="Hồ sơ pháp lý chính thức">
             <div class="credentials-panel__head reveal-up">
               <span class="section-tag">HỒ SƠ PHÁP LÝ CHÍNH THỨC</span>
               <h3>Giấy phép &amp; Chứng chỉ hành nghề</h3>
+              <p>Toàn bộ thông tin hành nghề được công khai minh bạch theo quy định của Sở Y tế.</p>
             </div>
             <div class="credentials-grid" id="credentials-grid"></div>
           </aside>
@@ -437,133 +508,171 @@
       </div>
     </section>
 
-    <!-- ==================== TESTIMONIALS / CẢM NHẬN BỆNH NHÂN ==================== -->
-    <section class="section section--dark" id="cam-nhan">
+    <!-- ==================== TESTIMONIALS / CẢM NHẬN BỆNH NHÂN (WCAG CAROUSEL) ==================== -->
+    <section class="section section--clinical-calm" id="cam-nhan" aria-labelledby="testimonials-heading">
       <div class="container">
         <div class="testimonial-header reveal-up">
           <div>
-            <span class="section-tag section-tag--light">CẢM NHẬN NGƯỜI BỆNH</span>
-            <h2 class="section-title section-title--light">Sự an tâm từ người bệnh điều trị nội khoa &amp; tim mạch</h2>
+            <span class="section-tag">CẢM NHẬN NGƯỜI BỆNH</span>
+            <h2 class="section-title" id="testimonials-heading">Sự an tâm từ người bệnh điều trị nội khoa &amp; tim mạch</h2>
           </div>
 
-          <div class="carousel-controls">
-            <button class="circle-btn magnetic" id="prev-testimonial" type="button" aria-label="Xem cảm nhận trước">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg>
+          <div class="carousel-controls" role="group" aria-label="Điều khiển đánh giá bệnh nhân">
+            <span class="carousel-counter" id="testimonial-counter" aria-live="polite">1 / 3</span>
+            <button class="circle-btn" id="toggle-testimonial-autoplay" type="button" aria-pressed="false" aria-label="Tạm dừng tự động chuyển đánh giá" title="Tạm dừng / Tiếp tục">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             </button>
-            <button class="circle-btn magnetic" id="next-testimonial" type="button" aria-label="Xem cảm nhận tiếp theo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"></path></svg>
+            <button class="circle-btn" id="prev-testimonial" type="button" aria-label="Xem cảm nhận trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button class="circle-btn" id="next-testimonial" type="button" aria-label="Xem cảm nhận tiếp theo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
             </button>
           </div>
         </div>
 
-        <div class="testimonial-stage reveal-up" data-delay="120" id="testimonial-stage">
-          <div class="testimonial-quote-mark" aria-hidden="true">“</div>
+        <div class="testimonial-stage reveal-up" id="testimonial-stage" role="region" aria-roledescription="carousel" aria-label="Cảm nhận thực tế từ người bệnh">
           <div class="testimonial-slides" id="testimonial-slides"></div>
 
           <div class="testimonial-footer">
-            <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Chọn đánh giá"></div>
-            <div class="testimonial-progress">
+            <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Chọn cảm nhận"></div>
+            <div class="testimonial-progress" aria-hidden="true">
               <div class="testimonial-progress__bar" id="testimonial-progress-bar"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Post-testimonial CTA Banner -->
+        <div class="cta-banner reveal-up">
+          <div class="cta-banner__text">
+            <h3>Cần bác sĩ tư vấn huyết áp, tim mạch hoặc đặt lịch khám ngoài giờ?</h3>
+            <p>Phòng khám mở cửa mỗi tối Thứ 2 – Thứ 7 (17:00 – 21:00) và cả ngày Chủ nhật (07:00 – 21:00) tại Quận 12.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-open-booking>Đặt lịch khám ngay</button>
+            <a class="btn btn--outline-light btn--lg" data-bind-href="contact.zaloUrl" href="https://zalo.me/0908002651" target="_blank" rel="noopener">Nhắn Zalo Bác sĩ</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== SCHEDULE, FAQ & DIRECT BOOKING ==================== -->
-    <section class="section" id="lich-kham">
+    <section class="section" id="lich-kham" aria-labelledby="booking-section-heading">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="section-tag">LỊCH KHÁM &amp; ĐẶT HẸN</span>
-          <h2 class="section-title">Khám ngoài giờ mỗi tối &amp; làm việc nguyên ngày Chủ nhật</h2>
+          <span class="section-tag">LỊCH KHÁM &amp; ĐẶT HẸN TRỰC TUYẾN</span>
+          <h2 class="section-title" id="booking-section-heading">Khám ngoài giờ mỗi tối &amp; làm việc nguyên ngày Chủ nhật</h2>
         </div>
 
         <div class="contact-layout">
           <div class="contact-info-col">
             <!-- Bảng lịch khám -->
-            <div class="schedule-card spotlight-card reveal-up">
+            <div class="schedule-card reveal-up">
               <div class="schedule-card__head">
                 <h3>Thời gian làm việc hằng ngày</h3>
-                <span class="live-badge"><span class="pulse-dot"></span> Nhận lịch online</span>
+                <span class="live-badge" id="schedule-live-badge" aria-live="polite">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="status-text">Nhận lịch online</span>
+                </span>
               </div>
               <div class="schedule-list" id="schedule-list"></div>
               <div class="schedule-address">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 <div>
                   <strong data-bind="contact.clinicName">Phòng khám Nội tổng hợp (Thuộc Công ty TNHH Muống Biển)</strong>
                   <span data-bind="contact.address">359/10 Quốc lộ 1A, Khu phố 3B, Phường Thạnh Lộc, Quận 12, TP. Hồ Chí Minh</span>
                   <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=359%2F10+Qu%E1%BB%91c+l%E1%BB%99+1A%2C+Ph%C6%B0%E1%BB%9Dng+Th%E1%BA%A1nh+L%E1%BB%99c%2C+Qu%E1%BA%ADn+12%2C+Th%C3%A0nh+ph%E1%BB%91+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener">
-                    Xem bản đồ chỉ đường →
+                    <span>Mở Google Maps chỉ đường</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
                   </a>
                 </div>
               </div>
             </div>
 
-            <!-- Câu hỏi thường gặp (Accordion mượt) -->
-            <div class="faq-block reveal-up" data-delay="120">
+            <!-- Câu hỏi thường gặp (Accordion) -->
+            <div class="faq-block reveal-up" data-delay="80">
               <h3 class="faq-block__title">Câu hỏi thường gặp trước khi đi khám</h3>
               <div class="faq-list" id="faq-list"></div>
             </div>
           </div>
 
-          <!-- Form đặt lịch trực tiếp -->
-          <div class="booking-card spotlight-card reveal-up" data-delay="140">
+          <!-- Form đặt lịch trực tiếp (Chuẩn WCAG: Focusable Error Summary + Inline Validation) -->
+          <div class="booking-card reveal-up" data-delay="100">
             <div class="booking-card__head">
-              <span class="section-tag">ĐĂNG KÝ KHÁM</span>
+              <span class="section-tag">ĐĂNG KÝ KHÁM TRƯỚC</span>
               <h3>Đặt lịch hẹn cùng <span data-bind="shortName">BS. Bùi Ánh</span></h3>
-              <p>Để lại thông tin bên dưới, phòng khám sẽ liên hệ xác nhận lịch hẹn theo đúng khung giờ bạn chọn.</p>
+              <p>Để lại thông tin bên dưới, phòng khám sẽ gọi điện hoặc nhắn Zalo xác nhận khung giờ khám thuận tiện nhất cho bạn.</p>
             </div>
 
             <form class="booking-form" id="inline-booking-form" novalidate>
-              <div class="form-row">
-                <label class="field">
-                  <span>Họ và tên người bệnh *</span>
-                  <input type="text" name="name" placeholder="Ví dụ: Nguyễn Văn Minh" required />
-                </label>
-                <label class="field">
-                  <span>Số điện thoại / Zalo *</span>
-                  <input type="tel" name="phone" placeholder="Ví dụ: 0908 xxx xxx" required />
-                </label>
+              <!-- Focusable Error Summary (WCAG 2.2) -->
+              <div class="error-summary" id="inline-error-summary" role="alert" tabindex="-1" hidden>
+                <div class="error-summary__title">Vui lòng kiểm tra lại các thông tin sau:</div>
+                <ul class="error-summary__list"></ul>
               </div>
 
               <div class="form-row">
-                <label class="field">
-                  <span>Chuyên khoa / Nhu cầu khám</span>
+                <div class="field">
+                  <label for="inline-name">Họ và tên người bệnh <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="inline-name" name="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn Minh" required aria-required="true" aria-describedby="inline-name-error" />
+                  <p class="field__error" id="inline-name-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="inline-phone">Số điện thoại / Zalo <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="inline-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0908 123 456" required aria-required="true" aria-describedby="inline-phone-error" />
+                  <p class="field__error" id="inline-phone-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="inline-service-select">Chuyên khoa / Nhu cầu khám</label>
                   <select name="service" id="inline-service-select"></select>
-                </label>
-                <label class="field">
-                  <span>Ngày khám dự kiến</span>
+                </div>
+                <div class="field">
+                  <label for="inline-date-input">Ngày khám dự kiến</label>
                   <input type="date" name="date" id="inline-date-input" />
-                </label>
+                </div>
               </div>
 
               <div class="field">
-                <span>Khung giờ ưu tiên <small class="slot-hint" data-slot-hint>(T2–T7: 17:00–21:00 | CN: 07:00–21:00)</small></span>
-                <div class="slot-chips" data-slot-group>
-                  <button type="button" class="slot-chip is-selected" data-slot="17:00 – 18:00">17:00 – 18:00</button>
-                  <button type="button" class="slot-chip" data-slot="18:00 – 19:00">18:00 – 19:00</button>
-                  <button type="button" class="slot-chip" data-slot="19:00 – 20:00">19:00 – 20:00</button>
-                  <button type="button" class="slot-chip" data-slot="20:00 – 21:00">20:00 – 21:00</button>
+                <span class="field__label" id="inline-slot-label">
+                  Khung giờ ưu tiên
+                  <small class="slot-hint" data-slot-hint>(T2–T7: 17:00–21:00 | CN: 07:00–21:00)</small>
+                </span>
+                <div class="slot-chips" data-slot-group role="group" aria-labelledby="inline-slot-label">
+                  <button type="button" class="slot-chip is-selected" data-slot="17:00 – 18:00" aria-pressed="true">17:00 – 18:00</button>
+                  <button type="button" class="slot-chip" data-slot="18:00 – 19:00" aria-pressed="false">18:00 – 19:00</button>
+                  <button type="button" class="slot-chip" data-slot="19:00 – 20:00" aria-pressed="false">19:00 – 20:00</button>
+                  <button type="button" class="slot-chip" data-slot="20:00 – 21:00" aria-pressed="false">20:00 – 21:00</button>
                 </div>
                 <input type="hidden" name="slot" value="17:00 – 18:00" />
               </div>
 
-              <label class="field">
-                <span>Triệu chứng hoặc ghi chú thêm (không bắt buộc)</span>
-                <textarea name="note" rows="3" placeholder="Ví dụ: Tái khám huyết áp, kiểm tra tim mạch, khám nội tổng quát hoặc khám nội tiền phẫu..."></textarea>
-              </label>
+              <div class="field">
+                <label for="inline-note">Triệu chứng hoặc ghi chú thêm (không bắt buộc)</label>
+                <textarea id="inline-note" name="note" rows="3" placeholder="Ví dụ: Tái khám huyết áp, kiểm tra tim mạch, khám nội tổng quát hoặc khám nội tiền phẫu..."></textarea>
+              </div>
 
-              <button type="submit" class="btn btn--primary btn--lg btn--full magnetic">
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
                 <span>Gửi yêu cầu đặt lịch</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
+
+              <p class="form-privacy-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <span>Đặt lịch hoàn toàn miễn phí • Thông tin sức khỏe được bảo mật tuyệt đối.</span>
+              </p>
 
               <div class="quick-contact-row">
                 <a class="quick-link" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
-                  <span>Hotline phòng khám:</span> <strong data-bind="contact.hotlineDisplay">0908 002 651</strong>
+                  <span>Hotline phòng khám:</span>
+                  <strong data-bind="contact.hotlineDisplay">0908 002 651</strong>
                 </a>
                 <a class="quick-link" data-bind-href="contact.zaloUrl" href="https://zalo.me/0908002651" target="_blank" rel="noopener">
-                  <span>Nhắn tin nhanh:</span> <strong>Zalo 0908 002 651</strong>
+                  <span>Nhắn tin nhanh:</span>
+                  <strong>Zalo 0908 002 651</strong>
                 </a>
               </div>
             </form>
@@ -579,7 +688,11 @@
       <div class="footer__top">
         <div class="footer__brand">
           <div class="brand brand--light">
-            <span class="brand__badge" data-bind="brandMark">BS.Á</span>
+            <span class="brand__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"></path>
+              </svg>
+            </span>
             <span class="brand__text">
               <strong data-bind="fullName">Bác sĩ Bùi Ánh</strong>
               <small data-bind="honorific">Chuyên khoa Nội tổng hợp &amp; Nội tim mạch</small>
@@ -598,6 +711,7 @@
           <h4>Điều hướng</h4>
           <a href="#gioi-thieu">Về bác sĩ &amp; phòng khám</a>
           <a href="#chuyen-mon">Phạm vi chuyên môn</a>
+          <a href="#quy-trinh">Quy trình thăm khám</a>
           <a href="#hanh-trinh">Hồ sơ pháp lý &amp; CCHN</a>
           <a href="#cam-nhan">Cảm nhận người bệnh</a>
           <a href="#lich-kham">Lịch khám &amp; Đặt hẹn</a>
@@ -619,76 +733,103 @@
 
       <div class="footer__bottom">
         <span>© <span id="current-year">2026</span> <span data-bind="contact.companyName">CÔNG TY TNHH MUỐNG BIỂN</span> — <span data-bind="fullName">Bác sĩ Bùi Ánh</span>. Bảo lưu mọi quyền.</span>
-        <a href="#top" class="back-top magnetic" aria-label="Về đầu trang">
+        <a href="#top" class="back-top" aria-label="Về đầu trang">
           <span>Về đầu trang</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
         </a>
       </div>
     </div>
   </footer>
 
+  <!-- ==================== THANH TÁC VỤ NHANH DI ĐỘNG (MOBILE QUICK BAR) ==================== -->
+  <nav class="mobile-action-bar" aria-label="Liên hệ và đặt lịch nhanh">
+    <a class="mobile-action-bar__btn" data-bind-href="contact.hotlineHref" href="tel:+84908002651">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Gọi ngay</span>
+    </a>
+    <a class="mobile-action-bar__btn" data-bind-href="contact.zaloUrl" href="https://zalo.me/0908002651" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      <span>Nhắn Zalo</span>
+    </a>
+    <button class="mobile-action-bar__btn mobile-action-bar__btn--primary" type="button" data-open-booking>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+      <span>Đặt lịch</span>
+    </button>
+  </nav>
+
   <!-- ==================== MODAL ĐẶT LỊCH NHANH ==================== -->
   <div class="modal" id="booking-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__dialog">
-      <button class="modal__close" type="button" data-close-modal aria-label="Đóng cửa sổ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    <div class="modal__dialog" tabindex="-1">
+      <button class="modal__close" type="button" data-close-modal aria-label="Đóng cửa sổ đặt lịch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
       </button>
 
       <div class="modal__content" id="modal-form-view">
-        <span class="section-tag">ĐẶT LỊCH NHANH</span>
+        <span class="section-tag">ĐẶT LỊCH KHÁM NHANH</span>
         <h3 id="modal-title">Đăng ký lịch khám cùng <span data-bind="shortName">BS. Bùi Ánh</span></h3>
         <p class="modal__sub">Lịch làm việc: Thứ 2 – Thứ 7 (17:00 – 21:00) &amp; Chủ nhật (07:00 – 21:00).</p>
 
         <form class="booking-form" id="modal-booking-form" novalidate>
-          <div class="form-row">
-            <label class="field">
-              <span>Họ và tên *</span>
-              <input type="text" name="name" placeholder="Nhập họ tên người bệnh" required />
-            </label>
-            <label class="field">
-              <span>Số điện thoại / Zalo *</span>
-              <input type="tel" name="phone" placeholder="09xx xxx xxx" required />
-            </label>
+          <!-- Focusable Error Summary -->
+          <div class="error-summary" id="modal-error-summary" role="alert" tabindex="-1" hidden>
+            <div class="error-summary__title">Vui lòng kiểm tra lại các thông tin sau:</div>
+            <ul class="error-summary__list"></ul>
           </div>
 
           <div class="form-row">
-            <label class="field">
-              <span>Chuyên khoa / Dịch vụ</span>
+            <div class="field">
+              <label for="modal-name">Họ và tên <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="modal-name" name="name" autocomplete="name" placeholder="Nhập họ tên người bệnh" required aria-required="true" aria-describedby="modal-name-error" />
+              <p class="field__error" id="modal-name-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="modal-phone">Số điện thoại / Zalo <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="modal-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" required aria-required="true" aria-describedby="modal-phone-error" />
+              <p class="field__error" id="modal-phone-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="modal-service-select">Chuyên khoa / Dịch vụ</label>
               <select name="service" id="modal-service-select"></select>
-            </label>
-            <label class="field">
-              <span>Ngày khám</span>
+            </div>
+            <div class="field">
+              <label for="modal-date-input">Ngày khám</label>
               <input type="date" name="date" id="modal-date-input" />
-            </label>
+            </div>
           </div>
 
           <div class="field">
-            <span>Khung giờ <small class="slot-hint" data-slot-hint>(T2–T7: 17:00–21:00 | CN: 07:00–21:00)</small></span>
-            <div class="slot-chips" data-slot-group>
-              <button type="button" class="slot-chip is-selected" data-slot="17:00 – 18:00">17:00 – 18:00</button>
-              <button type="button" class="slot-chip" data-slot="18:00 – 19:00">18:00 – 19:00</button>
-              <button type="button" class="slot-chip" data-slot="19:00 – 20:00">19:00 – 20:00</button>
-              <button type="button" class="slot-chip" data-slot="20:00 – 21:00">20:00 – 21:00</button>
+            <span class="field__label" id="modal-slot-label">
+              Khung giờ
+              <small class="slot-hint" data-slot-hint>(T2–T7: 17:00–21:00 | CN: 07:00–21:00)</small>
+            </span>
+            <div class="slot-chips" data-slot-group role="group" aria-labelledby="modal-slot-label">
+              <button type="button" class="slot-chip is-selected" data-slot="17:00 – 18:00" aria-pressed="true">17:00 – 18:00</button>
+              <button type="button" class="slot-chip" data-slot="18:00 – 19:00" aria-pressed="false">18:00 – 19:00</button>
+              <button type="button" class="slot-chip" data-slot="19:00 – 20:00" aria-pressed="false">19:00 – 20:00</button>
+              <button type="button" class="slot-chip" data-slot="20:00 – 21:00" aria-pressed="false">20:00 – 21:00</button>
             </div>
             <input type="hidden" name="slot" value="17:00 – 18:00" />
           </div>
 
-          <label class="field">
-            <span>Triệu chứng hoặc nhu cầu khám</span>
-            <textarea name="note" rows="2" placeholder="Mô tả ngắn triệu chứng hoặc thuốc đang dùng (nếu có)..."></textarea>
-          </label>
+          <div class="field">
+            <label for="modal-note">Triệu chứng hoặc nhu cầu khám</label>
+            <textarea id="modal-note" name="note" rows="2" placeholder="Mô tả ngắn triệu chứng hoặc thuốc đang dùng (nếu có)..."></textarea>
+          </div>
 
           <button type="submit" class="btn btn--primary btn--lg btn--full">
             <span>Xác nhận đặt lịch</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
           </button>
         </form>
       </div>
 
-      <!-- Trạng thái xác nhận thành công có animation checkmark -->
+      <!-- Trạng thái xác nhận thành công -->
       <div class="modal__success" id="modal-success-view" hidden>
-        <div class="success-badge">
+        <div class="success-badge" aria-hidden="true">
           <svg viewBox="0 0 52 52" class="success-check">
             <circle cx="26" cy="26" r="24" fill="none" />
             <path fill="none" d="M15 27l7 7 15-16" />
@@ -696,7 +837,10 @@
         </div>
         <h3>Đã tiếp nhận yêu cầu đặt lịch!</h3>
         <p id="success-summary">Cảm ơn bạn. Phòng khám sẽ liên hệ xác nhận lịch hẹn trong thời gian sớm nhất.</p>
-        <button type="button" class="btn btn--primary" data-close-modal>Hoàn tất</button>
+        <div class="modal__success-actions">
+          <a class="btn btn--secondary" data-bind-href="contact.zaloUrl" href="https://zalo.me/0908002651" target="_blank" rel="noopener">Nhắn Zalo xác nhận nhanh</a>
+          <button type="button" class="btn btn--primary" data-close-modal>Hoàn tất</button>
+        </div>
       </div>
     </div>
   </div>

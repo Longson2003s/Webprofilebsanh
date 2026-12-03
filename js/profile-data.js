@@ -111,6 +111,7 @@ window.DOCTOR_PROFILE = {
         "Tầm soát, chẩn đoán và kiểm soát ổn định tăng huyết áp, thiếu máu cơ tim, rối loạn nhịp tim, suy tim mạn và rối loạn lipid máu.",
       duration: "20 – 30 phút",
       recovery: "Theo dõi định kỳ theo phác đồ",
+      symptoms: ["Tăng huyết áp dao động", "Hồi hộp, đánh trống ngực", "Đau tức ngực, khó thở", "Mỡ máu cao"],
       highlights: [
         "Thăm khám tim mạch chuyên sâu, đánh giá phân tầng nguy cơ tim mạch – đột quỵ",
         "Điều chỉnh phác đồ tăng huyết áp dao động, tăng huyết áp ở người cao tuổi",
@@ -127,6 +128,7 @@ window.DOCTOR_PROFILE = {
         "Theo dõi bài bản đái tháo đường, rối loạn tuyến giáp, tăng acid uric (Gout), gan nhiễm mỡ và người bệnh mắc đồng thời nhiều bệnh nền.",
       duration: "20 – 30 phút",
       recovery: "Tái khám mỗi 2 – 4 tuần",
+      symptoms: ["Đái tháo đường type 2", "Rối loạn tuyến giáp", "Gout / Acid uric cao", "Đa bệnh nền người lớn tuổi"],
       highlights: [
         "Kiểm soát đường huyết an toàn, ngăn ngừa biến chứng lên tim, thận, mạch máu và mắt",
         "Rà soát và tối ưu hóa toa thuốc cho người lớn tuổi có đa bệnh lý nội khoa",
@@ -143,6 +145,7 @@ window.DOCTOR_PROFILE = {
         "Chẩn đoán và điều trị hiệu quả các bệnh lý tiêu hóa, hô hấp, cơ xương khớp nội khoa, đau đầu, rối loạn tiền đình và suy nhược cơ thể.",
       duration: "15 – 25 phút",
       recovery: "Đáp ứng tốt sau 3 – 7 ngày",
+      symptoms: ["Trào ngược dạ dày, đau bao tử", "Ho kéo dài, viêm phế quản", "Chóng mặt, tiền đình", "Mất ngủ, suy nhược"],
       highlights: [
         "Điều trị viêm loét dạ dày – tá tràng, trào ngược dạ dày thực quản (GERD), rối loạn tiêu hóa",
         "Khám các bệnh lý hô hấp người lớn: viêm họng – phế quản, ho kéo dài, hen phế quản, COPD",
@@ -159,12 +162,37 @@ window.DOCTOR_PROFILE = {
         "Đánh giá toàn diện sức khỏe nội khoa – tim mạch trước phẫu thuật (đặc biệt phẫu thuật mắt ở người lớn tuổi) và khám tổng quát định kỳ.",
       duration: "20 – 30 phút",
       recovery: "Tư vấn kết quả ngay trong buổi khám",
+      symptoms: ["Khám ổn định trước mổ mắt", "Kiểm soát huyết áp tiền phẫu", "Rà soát thuốc tim mạch", "Khám tổng quát định kỳ"],
       highlights: [
         "Kinh nghiệm thực tế đánh giá nội khoa – tim mạch tiền phẫu cho bệnh nhân cao tuổi",
         "Ổn định huyết áp, nhịp tim và đường huyết về ngưỡng an toàn trước thủ thuật/phẫu thuật",
         "Tư vấn quản lý thuốc tim mạch, thuốc kháng kết tập tiểu cầu chu phẫu chuẩn xác",
         "Khám tầm soát sức khỏe nội khoa tổng quát định kỳ cho cá nhân và gia đình"
       ]
+    }
+  ],
+
+  // 5b. Quy trình thăm khám 4 bước chuẩn y khoa
+  careJourney: [
+    {
+      step: "01",
+      title: "Đặt hẹn & ghi nhận triệu chứng",
+      desc: "Chọn khung giờ phù hợp ngoài giờ (17:00 – 21:00) hoặc cả ngày Chủ nhật qua website, điện thoại hoặc Zalo."
+    },
+    {
+      step: "02",
+      title: "Bác sĩ Bùi Ánh trực tiếp thăm khám 1:1",
+      desc: "Khai thác kỹ tiền sử bệnh, đo kiểm tra chỉ số sinh hiệu và rà soát đầy đủ toa thuốc người bệnh đang sử dụng."
+    },
+    {
+      step: "03",
+      title: "Giải thích rõ ràng & lập phác đồ",
+      desc: "Tư vấn dễ hiểu nguyên nhân bệnh lý, kê đơn an toàn – cá thể hóa và hướng dẫn chi tiết cách uống thuốc, ăn uống."
+    },
+    {
+      step: "04",
+      title: "Đồng hành theo dõi & tái khám",
+      desc: "Hẹn lịch tái khám kiểm tra đáp ứng điều trị, hỗ trợ điều chỉnh phác đồ kịp thời để ổn định sức khỏe dài lâu."
     }
   ],
 
